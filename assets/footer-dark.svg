@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190" role="img" aria-label="End of edition: open for collaboration">
+  <title>Raya Mandara Colophon</title>
+  <rect x="0.5" y="0.5" width="1199" height="189" fill="#0E0E0D" stroke="#2B2825"/>
+  <line x1="52" y1="42" x2="1148" y2="42" stroke="#F4F1EA" stroke-width="1.5"/>
+  <text x="52" y="102" fill="#F4F1EA" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" letter-spacing="-1">Have something worth building?</text>
+  <text x="52" y="136" fill="#A8A29E" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-style="italic">Reach out on Instagram or open a conversation on GitHub.</text>
+  <rect x="920" y="72" width="228" height="62" fill="#FF5A1F"/>
+  <text x="1034" y="108" text-anchor="middle" fill="#0E0E0D" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.6">@RAYAMANDARA</text>
+  <line x1="52" y1="158" x2="1148" y2="158" stroke="#2B2825" stroke-width="1"/>
+  <text x="52" y="177" fill="#A8A29E" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.4">COLOPHON / HAND-CRAFTED SVG + GITHUB ACTIONS</text>
+  <text x="1148" y="177" text-anchor="end" fill="#A8A29E" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.4">END OF EDITION 01</text>
+</svg>

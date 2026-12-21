@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-label="Raya Mandara: Editorial Developer Manifesto">
+  <title>Raya Mandara: Web Developer &amp; Builder</title>
+  <desc>Editorial masthead for Raya Mandara, a developer from Indonesia building web products and experiments in public.</desc>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      .anim { display: none; }
+      .pulse { opacity: 1 !important; }
+    }
+  </style>
+
+  <!-- Archival paper canvas -->
+  <rect x="0.5" y="0.5" width="1199" height="429" fill="#F4F1EA" stroke="#CBC4B8"/>
+
+  <!-- Editorial accent margin bar (top edge) -->
+  <rect x="0" y="0" width="1200" height="5" fill="#D9480F"/>
+
+  <!-- Masthead strip -->
+  <circle class="pulse" cx="56" cy="40" r="4" fill="#D9480F">
+    <animate attributeName="opacity" values="1;0.25;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="70" y="44" fill="#111110" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.8">EDITION 01 / LIVE ARCHIVE</text>
+  <text x="600" y="44" text-anchor="middle" fill="#57534E" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" letter-spacing="2">RAYA MANDARA</text>
+  <text x="1148" y="44" text-anchor="end" fill="#57534E" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" letter-spacing="1.6">INDONESIA / WITA (UTC+8)</text>
+
+  <!-- Animated hairline rule -->
+  <line x1="52" y1="64" x2="1148" y2="64" stroke="#111110" stroke-width="1.5">
+    <animate attributeName="x2" from="52" to="1148" dur="0.9s" fill="freeze"/>
+  </line>
+
+  <!-- Monumental display wordmark -->
+  <text x="48" y="206" fill="#111110" font-family="Georgia, 'Times New Roman', serif" font-size="148" font-weight="700" letter-spacing="-4">RAYA</text>
+  <text x="48" y="330" fill="#111110" font-family="Georgia, 'Times New Roman', serif" font-size="126" font-weight="400" font-style="italic" letter-spacing="-3">Mandara</text>
+
+  <!-- Vertical editorial divider beside row 1 -->
+  <line x1="560" y1="100" x2="560" y2="210" stroke="#CBC4B8" stroke-width="1"/>
+
+  <!-- Asymmetric editorial statement block -->
+  <text x="594" y="122" fill="#B83B0A" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.8">01 / MANIFESTO</text>
+  <text x="594" y="158" fill="#111110" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="400">Building working web products</text>
+  <text x="594" y="190" fill="#111110" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="400">to understand how ideas hold up.</text>
+
+  <!-- Right-side editorial issue stamp -->
+  <rect x="936" y="238" width="212" height="92" fill="#111110"/>
+  <rect x="936" y="238" width="8" height="92" fill="#D9480F"/>
+  <text x="962" y="272" fill="#A8A29E" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" letter-spacing="1.6">PUBLIC PRACTICE</text>
+  <text x="962" y="308" fill="#F4F1EA" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700">Learn in Open</text>
+
+  <!-- Lower accent rule -->
+  <line x1="52" y1="364" x2="1148" y2="364" stroke="#CBC4B8" stroke-width="1"/>
+  <rect x="52" y="363" width="160" height="3" fill="#D9480F"/>
+
+  <!-- Colophon strip -->
+  <text x="52" y="398" fill="#111110" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.4">ROLE: DEVELOPER &amp; BUILDER</text>
+  <text x="600" y="398" text-anchor="middle" fill="#57534E" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4">INTERFACES  /  WEB APPS  /  EXPERIMENTS</text>
+  <text x="1148" y="398" text-anchor="end" fill="#B83B0A" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.4">IG @RAYAMANDARA</text>
+</svg>

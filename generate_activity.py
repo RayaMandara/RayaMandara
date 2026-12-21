@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a self-hosted GitHub contribution + streak SVG.
+"""Generate dual-theme (light + dark) editorial GitHub activity SVGs.
 
 Source: https://github.com/users/<login>/contributions
 This is GitHub's public HTML fragment, not a documented API. The parser is
@@ -19,14 +19,28 @@ import urllib.request
 
 USERNAME = os.getenv("GITHUB_USERNAME", "RayaMandara")
 TIMEZONE = os.getenv("TIMEZONE", "Asia/Makassar")
-OUTPUT = Path("assets/activity.svg")
-PURPLE = "#8B5CF6"
-PINK = "#EC4899"
-CYAN = "#22D3EE"
-BG = "#0D1117"
-TEXT = "#E6EDF3"
-MUTED = "#8B949E"
-GRID = ["#21262D", "#3B2468", "#6236A3", "#8B5CF6", "#D946EF"]
+OUTPUT_DIR = Path("assets")
+
+THEMES: dict[str, dict[str, str | list[str]]] = {
+    "light": {
+        "bg": "#F4F1EA",
+        "ink": "#111110",
+        "muted": "#57534E",
+        "rule": "#CBC4B8",
+        "accent": "#D9480F",
+        "accent_text": "#B83B0A",
+        "grid": ["#E6E1D6", "#F7C5A8", "#F1925C", "#E05A20", "#9E2E06"],
+    },
+    "dark": {
+        "bg": "#0E0E0D",
+        "ink": "#F4F1EA",
+        "muted": "#A8A29E",
+        "rule": "#2B2825",
+        "accent": "#FF5A1F",
+        "accent_text": "#FF6B35",
+        "grid": ["#1C1A18", "#4D2312", "#8A3615", "#D9480F", "#FF6B35"],
+    },
+}
 
 
 def attrs_from_tag(tag: str) -> dict[str, str]:
@@ -66,7 +80,6 @@ def parse_calendar(html: str) -> dict[date, int]:
     result: dict[date, int] = {}
     tooltips_by_id = parse_tooltips(html)
 
-    # Current GitHub contribution table: <td data-date="..."> linked via id to <tool-tip for="...">.
     for match in re.finditer(r"<td\b[^>]*data-date=[\"'][^\"']+[\"'][\s\S]*?</td>", html, re.I):
         block = match.group(0)
         opening = re.search(r"<td\b[^>]*>", block, re.I)
@@ -97,7 +110,6 @@ def parse_calendar(html: str) -> dict[date, int]:
                 count = parse_count(tooltips_by_id[cell_id])
 
         if count is None:
-            # Fallback if tooltip text is nested directly inside the <td>.
             visible_text = re.sub(r"<[^>]+>", " ", block)
             visible_text = re.sub(r"\s+", " ", visible_text)
             count = parse_count(visible_text)
@@ -113,7 +125,6 @@ def parse_calendar(html: str) -> dict[date, int]:
                 )
         result[day] = count
 
-    # Older markup: rect elements expose data-date and data-count directly.
     if not result:
         for tag_match in re.finditer(r"<rect\b[^>]*>", html, re.I):
             attrs = attrs_from_tag(tag_match.group(0))
@@ -142,7 +153,7 @@ def fetch_calendar(username: str, start: date, end: date) -> dict[date, int]:
     request = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "RayaMandara-ProfileActivity/1.0",
+            "User-Agent": "RayaMandara-ProfileActivity/2.0",
             "Accept": "text/html",
         },
     )
@@ -161,8 +172,6 @@ def fetch_calendar(username: str, start: date, end: date) -> dict[date, int]:
 def streaks(counts: dict[date, int], today: date) -> tuple[int, int]:
     active = {day for day, count in counts.items() if count > 0}
 
-    # A current streak may end today, or yesterday if no contribution has
-    # been made yet today. This avoids showing zero early in the local day.
     if today in active:
         cursor = today
     elif today - timedelta(days=1) in active:
@@ -201,10 +210,24 @@ def esc(value: str) -> str:
     )
 
 
-def render_svg(counts: dict[date, int], today: date, timezone: str) -> str:
+def render_svg(
+    counts: dict[date, int],
+    today: date,
+    timezone: str,
+    theme_name: str,
+) -> str:
+    theme = THEMES[theme_name]
+    bg = str(theme["bg"])
+    ink = str(theme["ink"])
+    muted = str(theme["muted"])
+    rule = str(theme["rule"])
+    accent = str(theme["accent"])
+    accent_text = str(theme["accent_text"])
+    grid = theme["grid"]
+    assert isinstance(grid, list)
+
     start = today - timedelta(days=364)
     days = [start + timedelta(days=i) for i in range(365)]
-    # Align the first column to Sunday, as in GitHub's contribution graph.
     grid_start = start - timedelta(days=(start.weekday() + 1) % 7)
     grid_end = today + timedelta(days=(5 - today.weekday()) % 7)
     columns = ((grid_end - grid_start).days + 1) // 7
@@ -213,52 +236,62 @@ def render_svg(counts: dict[date, int], today: date, timezone: str) -> str:
     current, longest = streaks(counts, today)
     active_days = sum(1 for day in days if counts.get(day, 0) > 0)
 
-    width, height = 1120, 380
-    cell, gap = 15, 4
+    width, height = 1200, 410
+    cell, gap = 16, 4
     graph_width = columns * (cell + gap) - gap
-    left = max(54, (width - graph_width) // 2 + 12)
-    top = 196
+    left = max(62, (width - graph_width) // 2 + 12)
+    top = 216
+
+    mono = "ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace"
+    serif = "Georgia, 'Times New Roman', serif"
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
-        f'<title>{esc(USERNAME)} GitHub activity: {total} contributions, {current} day current streak, {longest} day longest streak</title>',
-        f'<desc>Rolling 365-day contribution calendar generated from GitHub public profile data. Timezone: {esc(timezone)}.</desc>',
-        '<defs><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8B5CF6"/><stop offset=".55" stop-color="#EC4899"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>',
-        f'<rect x="0" y="0" width="{width}" height="{height}" rx="20" fill="{BG}" stroke="#30363D"/>',
-        '<text x="34" y="38" fill="#A78BFA" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">RAYA&apos;S CONTRIBUTION FIELD</text>',
-        f'<text x="{width - 34}" y="38" text-anchor="end" fill="{MUTED}" font-family="Arial,sans-serif" font-size="12">LAST 365 DAYS · {esc(timezone)}</text>',
-        '<rect x="34" y="54" width="1052" height="1" fill="#30363D"/>',
+        f"<title>{esc(USERNAME)} GitHub ledger: {total} contributions, {current} day current streak, {longest} day longest streak</title>",
+        f"<desc>Rolling 365-day contribution calendar read from GitHub public profile data. Timezone: {esc(timezone)}.</desc>",
+        f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" fill="{bg}" stroke="{rule}"/>',
+        f'<rect x="0" y="0" width="6" height="{height}" fill="{accent}"/>',
+        f'<text x="52" y="42" fill="{accent_text}" font-family="{mono}" font-size="11" font-weight="700" letter-spacing="1.8">03 / CONTRIBUTION LEDGER</text>',
+        f'<text x="{width - 52}" y="42" text-anchor="end" fill="{muted}" font-family="{mono}" font-size="11" letter-spacing="1.4">ROLLING 365 DAYS / {esc(timezone.upper())}</text>',
+        f'<line x1="52" y1="60" x2="{width - 52}" y2="60" stroke="{ink}" stroke-width="1.5"/>',
     ]
 
-    cards = [
-        (34, "TOTAL CONTRIBUTIONS", f"{total:,}", "in the last 365 days", PURPLE),
-        (300, "CURRENT STREAK", f"{current} days", "consecutive contribution days", PINK),
-        (566, "LONGEST STREAK", f"{longest} days", "personal best in this period", CYAN),
-        (832, "ACTIVE DAYS", str(active_days), "days with at least one contribution", "#A78BFA"),
+    metrics = [
+        (52, "TOTAL CONTRIBUTIONS", f"{total:,}", "last 365 days"),
+        (332, "CURRENT STREAK", f"{current}d", "consecutive active days"),
+        (612, "LONGEST STREAK", f"{longest}d", "best run in this window"),
+        (892, "ACTIVE DAYS", str(active_days), "days with 1+ contribution"),
     ]
-    for x, label, value, note, color in cards:
+    for idx, (x, label, value, note) in enumerate(metrics):
+        if idx > 0:
+            parts.append(
+                f'<line x1="{x - 24}" y1="84" x2="{x - 24}" y2="156" stroke="{rule}" stroke-width="1"/>'
+            )
+        value_color = accent_text if idx == 1 else ink
         parts.extend([
-            f'<text x="{x}" y="88" fill="{MUTED}" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">{label}</text>',
-            f'<text x="{x}" y="121" fill="{TEXT}" font-family="Arial,sans-serif" font-size="27" font-weight="700">{value}</text>',
-            f'<text x="{x}" y="139" fill="{MUTED}" font-family="Arial,sans-serif" font-size="10">{note}</text>',
-            f'<rect x="{x}" y="150" width="220" height="3" rx="2" fill="{color}" opacity=".85"/>',
+            f'<text x="{x}" y="98" fill="{muted}" font-family="{mono}" font-size="10" font-weight="700" letter-spacing="1.4">{label}</text>',
+            f'<text x="{x}" y="138" fill="{value_color}" font-family="{serif}" font-size="40" font-weight="700">{value}</text>',
+            f'<text x="{x}" y="156" fill="{muted}" font-family="{mono}" font-size="10">{note}</text>',
         ])
+
+    parts.append(
+        f'<line x1="52" y1="178" x2="{width - 52}" y2="178" stroke="{rule}" stroke-width="1"/>'
+    )
 
     last_month_x = -999
     for day in days:
         if day.day == 1:
             x = left + ((day - grid_start).days // 7) * (cell + gap)
-            if x - last_month_x >= 30:
+            if x - last_month_x >= 34:
                 parts.append(
-                    f'<text x="{x}" y="{top - 12}" fill="{MUTED}" font-family="Arial,sans-serif" font-size="11">{day.strftime("%b")}</text>'
+                    f'<text x="{x}" y="{top - 12}" fill="{muted}" font-family="{mono}" font-size="10" letter-spacing="0.8">{day.strftime("%b").upper()}</text>'
                 )
                 last_month_x = x
 
-    weekday_labels = [(0, "Mon"), (2, "Wed"), (4, "Fri")]
-    for weekday, label in weekday_labels:
-        y = top + ((weekday + 1) % 7) * (cell + gap) + 11
+    for weekday, label in [(0, "MON"), (2, "WED"), (4, "FRI")]:
+        y = top + ((weekday + 1) % 7) * (cell + gap) + 12
         parts.append(
-            f'<text x="{left - 10}" y="{y}" text-anchor="end" fill="{MUTED}" font-family="Arial,sans-serif" font-size="10">{label}</text>'
+            f'<text x="{left - 12}" y="{y}" text-anchor="end" fill="{muted}" font-family="{mono}" font-size="9" letter-spacing="0.6">{label}</text>'
         )
 
     for day in days:
@@ -268,34 +301,36 @@ def render_svg(counts: dict[date, int], today: date, timezone: str) -> str:
         x = left + col * (cell + gap)
         y = top + row * (cell + gap)
         if count == 0:
-            fill = GRID[0]
+            fill = grid[0]
         elif count <= 2:
-            fill = GRID[1]
+            fill = grid[1]
         elif count <= 5:
-            fill = GRID[2]
+            fill = grid[2]
         elif count <= 9:
-            fill = GRID[3]
+            fill = grid[3]
         else:
-            fill = GRID[4]
+            fill = grid[4]
         tooltip = f"{count} contribution{'s' if count != 1 else ''} on {day.strftime('%b %d, %Y')}"
         parts.append(
-            f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{fill}">'
-            f'<title>{esc(tooltip)}</title></rect>'
+            f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="1" fill="{fill}">'
+            f"<title>{esc(tooltip)}</title></rect>"
         )
 
-    legend_y = top + 7 * (cell + gap) + 22
+    legend_y = top + 7 * (cell + gap) + 28
     legend_right = left + graph_width
-    legend_x = legend_right - 132
+    legend_x = legend_right - 134
     parts.append(
-        f'<text x="{left}" y="{legend_y}" fill="#6E7681" font-family="Arial,sans-serif" font-size="10">Generated automatically · GitHub public contribution calendar</text>'
+        f'<text x="{left}" y="{legend_y}" fill="{muted}" font-family="{mono}" font-size="10" letter-spacing="0.8">UPDATED {today.isoformat()} / SOURCE: GITHUB PUBLIC CALENDAR</text>'
     )
     parts.append(
-        f'<text x="{legend_x - 8}" y="{legend_y}" text-anchor="end" fill="{MUTED}" font-family="Arial,sans-serif" font-size="10">Less</text>'
+        f'<text x="{legend_x - 10}" y="{legend_y}" text-anchor="end" fill="{muted}" font-family="{mono}" font-size="9">LESS</text>'
     )
-    for i, color in enumerate(GRID):
-        parts.append(f'<rect x="{legend_x + i * 17}" y="{legend_y - 10}" width="12" height="12" rx="3" fill="{color}"/>')
+    for i, color in enumerate(grid):
+        parts.append(
+            f'<rect x="{legend_x + i * 18}" y="{legend_y - 10}" width="13" height="13" rx="1" fill="{color}"/>'
+        )
     parts.append(
-        f'<text x="{legend_x + 92}" y="{legend_y}" fill="{MUTED}" font-family="Arial,sans-serif" font-size="10">More</text>'
+        f'<text x="{legend_x + 96}" y="{legend_y}" fill="{muted}" font-family="{mono}" font-size="9">MORE</text>'
     )
     parts.append("</svg>")
     return "\n".join(parts)
@@ -309,18 +344,20 @@ def main() -> None:
     start = today - timedelta(days=364)
     counts = fetch_calendar(USERNAME, start, today)
 
-    # Fill missing dates with zero only after validating that the source
-    # returned a complete rolling calendar.
     for offset in range(365):
         day = start + timedelta(days=offset)
         counts.setdefault(day, 0)
 
-    svg = render_svg(counts, today, TIMEZONE)
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(svg, encoding="utf-8")
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    for theme_name in ("light", "dark"):
+        output_path = OUTPUT_DIR / f"activity-{theme_name}.svg"
+        svg = render_svg(counts, today, TIMEZONE, theme_name)
+        output_path.write_text(svg, encoding="utf-8")
+        print(f"Updated {output_path}")
+
     print(
-        f"Updated {OUTPUT}: {sum(counts[d] for d in counts)} source contributions; "
-        f"calendar window {start} to {today} ({TIMEZONE})."
+        f"Total source contributions: {sum(counts.values())}; "
+        f"window {start} to {today} ({TIMEZONE})."
     )
 
 

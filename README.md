@@ -1,151 +1,144 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=venom&height=230&color=0:7C3AED,45:EC4899,100:22D3EE&text=RAYA%20MANDARA&fontColor=FFFFFF&fontSize=56&fontAlignY=42&desc=curious%20mind%20%E2%80%A2%20creative%20builder%20%E2%80%A2%20developer&descAlignY=63&descSize=15&animation=fadeIn" width="100%" alt="Raya Mandara — curious mind, creative builder, developer" />
-
-<br/>
-
-<img src="https://readme-typing-svg.demolab.com?font=Space+Mono&weight=500&size=16&duration=2800&pause=900&color=A78BFA&center=true&vCenter=true&width=680&lines=I+build+things+to+understand+how+things+work.;Turning+curiosity+into+creative+digital+experiences.;Learning%2C+experimenting%2C+building%2C+repeating." alt="Animated developer introduction" />
-
-<br/><br/>
-
-<a href="https://github.com/RayaMandara?tab=repositories"><img src="https://img.shields.io/badge/EXPLORE_MY_WORK-8B5CF6?style=for-the-badge&logo=github&logoColor=white" alt="Explore my work"/></a>
-<a href="https://github.com/RayaMandara"><img src="https://img.shields.io/badge/LET'S_CONNECT-EC4899?style=for-the-badge&logo=github&logoColor=white" alt="Connect on GitHub"/></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
+  <img alt="Raya Mandara: Web Developer and Builder" src="assets/hero-light.svg" width="100%" />
+</picture>
 
 <br/><br/>
 
-<img src="https://komarev.com/ghpvc/?username=RayaMandara&style=flat&color=8B5CF6&label=PROFILE+VIEWS" alt="Profile views"/>
-<img src="https://img.shields.io/github/followers/RayaMandara?style=flat&color=0EA5E9&label=FOLLOWERS" alt="GitHub followers"/>
+<p>
+  <a href="#manifesto"><strong>01 Manifesto</strong></a>
+  &nbsp;&nbsp;/&nbsp;&nbsp;
+  <a href="#selected-work"><strong>02 Selected Work</strong></a>
+  &nbsp;&nbsp;/&nbsp;&nbsp;
+  <a href="#activity"><strong>03 Ledger</strong></a>
+  &nbsp;&nbsp;/&nbsp;&nbsp;
+  <a href="#toolbox"><strong>04 Toolbox</strong></a>
+  &nbsp;&nbsp;/&nbsp;&nbsp;
+  <a href="https://instagram.com/rayamandara"><strong>Instagram</strong></a>
+  &nbsp;&nbsp;/&nbsp;&nbsp;
+  <a href="https://github.com/RayaMandara?tab=repositories"><strong>Repositories</strong></a>
+</p>
 
 </div>
 
 ---
 
-## ✳︎ A little about me
+<a id="manifesto"></a>
+### `01 / MANIFESTO`
 
-Hey, I'm **Raya**, a developer from Indonesia who enjoys turning ideas into things people can actually use.
+## I build things to see how ideas hold up outside my head.
 
-I'm curious about the whole process of building digital products: shaping an interface, connecting the logic behind it, exploring new tools, and figuring things out along the way.
+I am **Raya**, a developer from Indonesia focused on turning rough concepts into working web products people can actually use. Most of what I know came from taking an interface apart, wiring the logic behind it, hitting a bug I did not expect, and rebuilding until it made sense.
 
-I don't believe every experiment has to be perfect. Sometimes the most interesting things start with a random idea and a willingness to try.
+> **"A working rough draft teaches more than a spotless idea kept private."**
 
-```text
-╭────────────────────────────────────────────────────────────────╮
-│  CURRENT MODE: BUILDING                                        │
-│                                                                │
-│  curiosity  →  experiments  →  little breakthroughs  →  build  │
-│                                                                │
-│  status: learning in public                                    │
-╰────────────────────────────────────────────────────────────────╯
-```
+Right now my focus is simple: sharpen interface craft, write clearer application logic, and keep learning in public across every repository I ship.
 
-- ✦ Exploring web development and creative coding.
-- ✦ Interested in playful interfaces, useful products, and thoughtful UX.
-- ✦ Learning by building, debugging, and rebuilding.
-- ✦ Always curious about what I can make next.
+- **Interface & layout:** shaping readable screens, strong visual rhythm, and thoughtful user flows.
+- **Full-stack fundamentals:** connecting frontend views with real data, routing, and clean database structure.
+- **Open experiments:** testing new tools, AI-assisted workflows, and interactive ideas without waiting for perfection.
 
 ---
 
-## ✿ Selected public projects
+<a id="selected-work"></a>
+### `02 / SELECTED WORK`
 
-A few projects from my public repositories. I'm always experimenting, learning, and improving along the way.
+## Curated public repositories
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <h3>🌐 Nexuz Unity</h3>
-      <p>A website built for the PPLG 2024 class community.</p>
-      <a href="https://github.com/RayaMandara/Nexuz-Unity">Explore repository ↗</a>
-    </td>
-    <td width="50%" valign="top">
-      <h3>📚 Library Digital</h3>
-      <p>A digital library project exploring library and book management features.</p>
-      <a href="https://github.com/RayaMandara/Library-Digital">Explore repository ↗</a>
+    <td colspan="2">
+      <sub><strong>FEATURED / 01</strong> &nbsp;·&nbsp; COMMUNITY WEBSITE</sub>
+      <h3><a href="https://github.com/RayaMandara/Nexuz-Unity">Nexuz Unity</a></h3>
+      <p>A dedicated web platform built for the PPLG 2024 class community, designed as a shared home for class identity and updates.</p>
+      <a href="https://github.com/RayaMandara/Nexuz-Unity"><strong>Read repository</strong></a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>🛍️ Online Shop</h3>
-      <p>An online shop project with storefront and management features.</p>
-      <a href="https://github.com/RayaMandara/Online-Shop">Explore repository ↗</a>
+      <sub><strong>02</strong> &nbsp;·&nbsp; MANAGEMENT APP</sub>
+      <h3><a href="https://github.com/RayaMandara/Library-Digital">Library Digital</a></h3>
+      <p>A digital library project exploring catalog browsing and book management workflows.</p>
+      <a href="https://github.com/RayaMandara/Library-Digital">Open source</a>
     </td>
     <td width="50%" valign="top">
-      <h3>🧭 Bimbingan Konseling</h3>
-      <p>A school guidance and counseling website project.</p>
-      <a href="https://github.com/RayaMandara/Bimbingan-Konseling">Explore repository ↗</a>
+      <sub><strong>03</strong> &nbsp;·&nbsp; E-COMMERCE</sub>
+      <h3><a href="https://github.com/RayaMandara/Online-Shop">Online Shop</a></h3>
+      <p>A storefront and product management build covering everyday shopping and admin flows.</p>
+      <a href="https://github.com/RayaMandara/Online-Shop">Open source</a>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <sub><strong>04</strong> &nbsp;·&nbsp; SCHOOL PLATFORM</sub>
+      <h3><a href="https://github.com/RayaMandara/Bimbingan-Konseling">Bimbingan Konseling</a></h3>
+      <p>A web application supporting school guidance and counseling workflows with clearer structure for students and staff.</p>
+      <a href="https://github.com/RayaMandara/Bimbingan-Konseling">Open source</a>
     </td>
   </tr>
 </table>
 
-<p align="center">
-  <a href="https://github.com/RayaMandara?tab=repositories"><strong>↗ Browse all public repositories</strong></a>
+<p align="right">
+  <a href="https://github.com/RayaMandara?tab=repositories"><strong>View all public repositories</strong></a>
 </p>
 
 ---
 
-## ⌘ My creative toolbox
-
-Technologies and tools I've explored across my projects and experiments.
-
-<div align="center">
-
-**Languages**
-
-<img src="https://skillicons.dev/icons?i=html,css,js,ts,php,python" alt="HTML, CSS, JavaScript, TypeScript, PHP, Python"/>
-
-<br/><br/>
-
-**Frameworks & platforms**
-
-<img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,laravel" alt="React, Next.js, Tailwind CSS, Laravel"/>
-
-<br/><br/>
-
-**Tools**
-
-<img src="https://skillicons.dev/icons?i=git,github,vscode,figma,mysql" alt="Git, GitHub, VS Code, Figma, MySQL"/>
-
-</div>
-
----
-
-## ▦ GitHub activity
-
-A living snapshot of my GitHub journey — generated automatically from GitHub's own public contribution calendar.
+<a id="activity"></a>
+### `03 / CONTRIBUTION LEDGER`
 
 <div align="center">
 
-<img src="assets/activity.svg" width="100%" alt="Raya Mandara's GitHub contribution calendar and streak statistics"/>
-
-<sub>Updated daily by GitHub Actions · Calendar data is read from GitHub's public contribution page.</sub>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg" />
+  <img alt="Raya Mandara rolling 365-day GitHub contribution ledger" src="assets/activity-light.svg" width="100%" />
+</picture>
 
 </div>
 
+<details>
+<summary><strong>About this ledger</strong></summary>
+
+<br/>
+
+- Both light and dark SVGs are generated automatically by `generate_activity.py` via GitHub Actions (`.github/workflows/update-activity.yml`).
+- Data is parsed directly from GitHub's public contribution calendar in the `Asia/Makassar` timezone.
+- The script fails safely rather than publishing fabricated numbers if GitHub changes its markup.
+
+</details>
+
 ---
 
-## ✷ Beyond the code
+<a id="toolbox"></a>
+### `04 / TOOLBOX & COLOPHON`
 
-A few things that make the building process fun for me:
-
-- 🎨 Playing with UI ideas, colors, layouts, and visual details.
-- 🕹️ Exploring game concepts and interactive experiences.
-- 🤖 Experimenting with AI-assisted development.
-- 🧩 Finding better ways to structure and solve problems.
-- 🌱 Learning something new, one project at a time.
+| Discipline | Tools & Technologies |
+| :--- | :--- |
+| **Languages** | HTML, CSS, JavaScript, TypeScript, PHP, Python |
+| **Frameworks** | React, Next.js, Tailwind CSS, Laravel |
+| **Workspace & Data** | Git, GitHub, VS Code, Figma, MySQL |
+| **Outside the editor** | Visual design details, interactive game ideas, AI-assisted coding workflows |
 
 <br/>
 
 <div align="center">
 
-### `while (curious) { build(); learn(); repeat(); }`
-
-**Have an idea, feedback, or something fun to build together?**
-
-<a href="https://github.com/RayaMandara"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg" />
+  <img alt="Have something worth building? Connect with Raya Mandara on Instagram or GitHub." src="assets/footer-light.svg" width="100%" />
+</picture>
 
 <br/><br/>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7C3AED,50:EC4899,100:22D3EE&height=110&section=footer" width="100%" alt="Colorful footer"/>
-
-<sub>Made with curiosity, a little creativity, and lots of ☕</sub>
+<p>
+  <a href="https://instagram.com/rayamandara"><strong>Instagram (@rayamandara)</strong></a>
+  &nbsp;&nbsp;/&nbsp;&nbsp;
+  <a href="https://github.com/RayaMandara"><strong>GitHub (@RayaMandara)</strong></a>
+</p>
 
 </div>
