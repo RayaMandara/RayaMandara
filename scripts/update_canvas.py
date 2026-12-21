@@ -14,6 +14,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+THEME = CONFIG["theme"]
 DATA_FILE = ROOT / "data" / "canvas.json"
 SVG_FILE = ROOT / "assets" / "canvas.svg"
 README_FILE = ROOT / "README.md"
@@ -49,6 +50,7 @@ def parse_paint_command(title: str) -> tuple[int, int, str] | tuple[None, None, 
 
 
 def render_canvas_svg(data: dict) -> str:
+    pal = THEME["light"]
     c_cfg = CONFIG["canvas"]
     palette: dict[str, str] = c_cfg["palette"]
     w, h = int(c_cfg["width"]), int(c_cfg["height"])
@@ -63,10 +65,10 @@ def render_canvas_svg(data: dict) -> str:
 
     for x in range(w):
         cx = pad_x + x * (cell + gap) + cell // 2
-        tiles.append(f'<text x="{cx}" y="{pad_y - 14}" text-anchor="middle" class="mono" font-size="11" fill="#64748B">{x}</text>')
+        tiles.append(f'<text x="{cx}" y="{pad_y - 14}" text-anchor="middle" class="mono" font-size="11" fill="{pal["muted"]}">{x}</text>')
     for y in range(h):
         cy = pad_y + y * (cell + gap) + cell // 2 + 4
-        tiles.append(f'<text x="{pad_x - 20}" y="{cy}" text-anchor="end" class="mono" font-size="11" fill="#64748B">{y}</text>')
+        tiles.append(f'<text x="{pad_x - 20}" y="{cy}" text-anchor="end" class="mono" font-size="11" fill="{pal["muted"]}">{y}</text>')
 
     grid = data["grid"]
     for y in range(h):
@@ -76,8 +78,8 @@ def render_canvas_svg(data: dict) -> str:
             px = pad_x + x * (cell + gap)
             py = pad_y + y * (cell + gap)
             is_last = bool(latest and latest.get("x") == x and latest.get("y") == y)
-            stroke = "#F8FAFC" if is_last else "#1E293B"
-            sw = "2.5" if is_last else "1.2"
+            stroke = pal["sky"] if is_last else pal["ink"]
+            sw = "2.5" if is_last else "1.5"
             cls = ' class="latest"' if is_last else ""
             tip = escape(f"({x},{y}) = {color_name} ({hex_col})")
             tiles.append(
@@ -101,15 +103,15 @@ def render_canvas_svg(data: dict) -> str:
     </style>
   </defs>
   <g clip-path="url(#cClip)">
-    <rect width="{svg_w}" height="{svg_h}" fill="#0B0F17"/>
-    <text x="{pad_x}" y="42" class="mono" font-size="13" font-weight="700" fill="#22D3EE" letter-spacing="1.4">03 / LIVE MULTIPLAYER PIXEL CANVAS ({w}x{h})</text>
-    <text x="{svg_w - pad_x}" y="42" text-anchor="end" class="mono" font-size="11" fill="#10B981">POWERED BY GITHUB ISSUES</text>
-    <line x1="{pad_x}" y1="56" x2="{svg_w - pad_x}" y2="56" stroke="#1E293B" stroke-width="1.2"/>
+    <rect width="{svg_w}" height="{svg_h}" fill="{pal["bg"]}"/>
+    <text x="{pad_x}" y="42" class="mono" font-size="13" font-weight="700" fill="{pal["acc"]}" letter-spacing="1.4">KANVAS BERSAMA ({w}x{h})</text>
+    <text x="{svg_w - pad_x}" y="42" text-anchor="end" class="mono" font-size="11" fill="{pal["ink"]}">DI-GERAKKAN OLEH GITHUB ISSUES</text>
+    <line x1="{pad_x}" y1="56" x2="{svg_w - pad_x}" y2="56" stroke="{pal["muted"]}" stroke-width="1.4"/>
     {''.join(tiles)}
-    <rect x="{pad_x}" y="{footer_y - 22}" width="{svg_w - pad_x * 2}" height="38" rx="8" fill="#111827" stroke="#1E293B" stroke-width="1.2"/>
-    <text x="{pad_x + 16}" y="{footer_y + 1}" class="mono" font-size="11" fill="#94A3B8">RECENT: {ticker}</text>
+    <rect x="{pad_x}" y="{footer_y - 22}" width="{svg_w - pad_x * 2}" height="38" rx="8" fill="{pal["sticker"]}" stroke="{pal["ink"]}" stroke-width="1.4"/>
+    <text x="{pad_x + 16}" y="{footer_y + 1}" class="mono" font-size="11" fill="{pal["muted"]}">TERAKHIR: {ticker}</text>
   </g>
-  <rect x="0.75" y="0.75" width="{svg_w - 1.5}" height="{svg_h - 1.5}" rx="16" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="{svg_w - 1.5}" height="{svg_h - 1.5}" rx="16" fill="none" stroke="{pal["line"]}" stroke-width="1.5"/>
 </svg>'''
 
 
@@ -140,14 +142,14 @@ def build_readme_block() -> str:
 
     return "\n".join([
         START_MARKER,
-        '<div align="center"><img src="assets/canvas.svg" width="100%" alt="Live 8x6 Multiplayer Pixel Canvas" /></div>',
+        '<div align="center"><img src="assets/canvas.svg" width="100%" alt="Kanvas piksel 8x6 barengan" /></div>',
         "",
-        "<details><summary><strong>Paint a pixel (opens a pre-filled GitHub Issue)</strong></summary>",
+        "<details><summary><strong>Catat satu piksel (buka GitHub Issue yang sudah terisi)</strong></summary>",
         "",
-        f"**Palette:** {swatch_line}",
-        f"**Quick-pick color at `(2,3)`:** {color_links}",
+        f"**Palet:** {swatch_line}",
+        f"**Pilih warna cepat di `(2,3)`:** {color_links}",
         "",
-        "**Or click any coordinate to open a pre-filled Issue (edit `color=` before submitting):**",
+        "**Atau klik koordinat mana pun untuk membuka Issue siap kirim (ubah `color=` dulu):**",
         "", header, sep, *rows, "", "</details>", END_MARKER,
     ])
 

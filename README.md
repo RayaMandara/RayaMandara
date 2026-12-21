@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
-  <img alt="Raya Mandara: Dual-Universe GitHub Profile" src="assets/hero-dark.svg" width="100%" />
+  <img alt="Raya Mandara: kepala profil gaya zine kertas biru langit" src="assets/hero-light.svg" width="100%" />
 </picture>
 
 </div>
@@ -15,7 +15,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/topo-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/topo-light.svg" />
-  <img alt="Raya Mandara: 3D Isometric Contribution Topography" src="assets/topo-dark.svg" width="100%" />
+  <img alt="Kartu stempel kontribusi GitHub 14 minggu" src="assets/topo-light.svg" width="100%" />
 </picture>
 
 </div>
@@ -23,14 +23,14 @@
 <br/>
 
 <!-- PIXEL_CANVAS:START -->
-<div align="center"><img src="assets/canvas.svg" width="100%" alt="Live 8x6 Multiplayer Pixel Canvas" /></div>
+<div align="center"><img src="assets/canvas.svg" width="100%" alt="Kanvas piksel 8x6 barengan" /></div>
 
-<details><summary><strong>Paint a pixel (opens a pre-filled GitHub Issue)</strong></summary>
+<details><summary><strong>Catat satu piksel (buka GitHub Issue yang sudah terisi)</strong></summary>
 
-**Palette:** `cyan` (`#06B6D4`) &nbsp; `emerald` (`#10B981`) &nbsp; `amber` (`#F59E0B`) &nbsp; `rose` (`#F43F5E`) &nbsp; `violet` (`#8B5CF6`) &nbsp; `white` (`#F8FAFC`) &nbsp; `slate` (`#64748B`) &nbsp; `obsidian` (`#0F172A`)
-**Quick-pick color at `(2,3)`:** [**cyan**](https://github.com/RayaMandara/RayaMandara/issues/new?title=paint|x=2|y=3|color=cyan&body=Click+Submit+to+paint+this+pixel+on+my+profile!) · [**emerald**](https://github.com/RayaMandara/RayaMandara/issues/new?title=paint|x=2|y=3|color=emerald&body=Click+Submit+to+paint+this+pixel+on+my+profile!) · [**amber**](https://github.com/RayaMandara/RayaMandara/issues/new?title=paint|x=2|y=3|color=amber&body=Click+Submit+to+paint+this+pixel+on+my+profile!) · [**rose**](https://github.com/RayaMandara/RayaMandara/issues/new?title=paint|x=2|y=3|color=rose&body=Click+Submit+to+paint+this+pixel+on+my+profile!) · [**violet**](https://github.com/RayaMandara/RayaMandara/issues/new?title=paint|x=2|y=3|color=violet&body=Click+Submit+to+paint+this+pixel+on+my+profile!) · [**white**](https://github.com/RayaMandara/RayaMandara/issues/new?title=paint|x=2|y=3|color=white&body=Click+Submit+to+paint+this+pixel+on+my+profile!) · [**slate**](https://github.com/RayaMandara/RayaMandara/issues/new?title=paint|x=2|y=3|color=slate&body=Click+Submit+to+paint+this+pixel+on+my+profile!) · [**obsidian**](https://github.com/RayaMandara/RayaMandara/issues/new?title=paint|x=2|y=3|color=obsidian&body=Click+Submit+to+paint+this+pixel+on+my+profile!)
+**Palet:** `cyan` (`#06B6D4`) &nbsp; `emerald` (`#10B981`) &nbsp; `amber` (`#F59E0B`) &nbsp; `rose` (`#F43F5E`) &nbsp; `violet` (`#8B5CF6`) &nbsp; `white` (`#F8FAFC`) &nbsp; `slate` (`#64748B`) &nbsp; `obsidian` (`#0F172A`)
+**Pilih warna cepat di `(2,3)`:** [**cyan**](https://github.com/RayaMandara/RayaMandara/issues/new?title=paint|x=2|y=3|color=cyan&body=Click+Submit+to+paint+this+pixel+on+my+profile!) · [**emerald**](https://github.com/RayaMandara/RayaMandara/issues/new?title=paint|x=2|y=3|color=emerald&body=Click+Submit+to+paint+this+pixel+on+my+profile!) · [**amber**](https://github.com/RayaMandara/RayaMandara/issues/new?title=paint|x=2|y=3|color=amber&body=Click+Submit+to+paint+this+pixel+on+my+profile!) · [**rose**](https://github.com/RayaMandara/RayaMandara/issues/new?title=paint|x=2|y=3|color=rose&body=Click+Submit+to+paint+this+pixel+on+my+profile!) · [**violet**](https://github.com/RayaMandara/RayaMandara/issues/new?title=paint|x=2|y=3|color=violet&body=Click+Submit+to+paint+this+pixel+on+my+profile!) · [**white**](https://github.com/RayaMandara/RayaMandara/issues/new?title=paint|x=2|y=3|color=white&body=Click+Submit+to+paint+this+pixel+on+my+profile!) · [**slate**](https://github.com/RayaMandara/RayaMandara/issues/new?title=paint|x=2|y=3|color=slate&body=Click+Submit+to+paint+this+pixel+on+my+profile!) · [**obsidian**](https://github.com/RayaMandara/RayaMandara/issues/new?title=paint|x=2|y=3|color=obsidian&body=Click+Submit+to+paint+this+pixel+on+my+profile!)
 
-**Or click any coordinate to open a pre-filled Issue (edit `color=` before submitting):**
+**Atau klik koordinat mana pun untuk membuka Issue siap kirim (ubah `color=` dulu):**
 
 | x=0 | x=1 | x=2 | x=3 | x=4 | x=5 | x=6 | x=7 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -46,15 +46,19 @@
 
 <br/>
 
-### Featured Projects & Tech Stack
+### Sekilas
 
-| Project | Focus | Repository |
-| :--- | :--- | :--- |
-| **Nexuz Unity** | PPLG 2024 class community platform | [RayaMandara/Nexuz-Unity](https://github.com/RayaMandara/Nexuz-Unity) |
-| **Library Digital** | Digital library and book management system | [RayaMandara/Library-Digital](https://github.com/RayaMandara/Library-Digital) |
-| **Online Shop** | E-commerce storefront and product management | [RayaMandara/Online-Shop](https://github.com/RayaMandara/Online-Shop) |
-| **Bimbingan Konseling** | School guidance and counseling web portal | [RayaMandara/Bimbingan-Konseling](https://github.com/RayaMandara/Bimbingan-Konseling) |
+Student PPLG 2024 yang senang bikin web app: antarmuka, otomasi kecil, dan hal-hal yang bikin kerja jadi lebih gampang. Lokasi Indonesia, jam WITA.
 
-**Stack:** `HTML` `CSS` `JavaScript` `TypeScript` `PHP` `Python` · `React` `Next.js` `Tailwind CSS` `Laravel` · `Git` `GitHub` `VS Code` `Figma` `MySQL`
+**Lagi fokus:** web apps, UI & automation.
 
-**Links:** [Repositories](https://github.com/RayaMandara?tab=repositories) · [Instagram (@rayamandara)](https://instagram.com/rayamandara)
+### Proyek
+
+- **[Nexuz Unity](https://github.com/RayaMandara/Nexuz-Unity)**: situs komunitas kelas PPLG 2024.
+- **[Library Digital](https://github.com/RayaMandara/Library-Digital)**: sistem perpustakaan dan manajemen buku.
+- **[Online Shop](https://github.com/RayaMandara/Online-Shop)**: toko online: katalog dan kelola produk.
+- **[Bimbingan Konseling](https://github.com/RayaMandara/Bimbingan-Konseling)**: portal web bimbingan konseling sekolah.
+
+**Stack:** `HTML` `CSS` `JavaScript` `TypeScript` `PHP` `Python` `React` `Next.js` `Tailwind CSS` `Laravel` `MySQL` `Git` `Figma`
+
+**Lain-lain:** [semua repository](https://github.com/RayaMandara?tab=repositories) · [Instagram @rayamandara](https://instagram.com/rayamandara)
