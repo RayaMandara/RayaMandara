@@ -1,144 +1,119 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
-  <img alt="Raya Mandara: Web Developer and Builder" src="assets/hero-light.svg" width="100%" />
-</picture>
+<img src="assets/hero-sky.svg" width="100%" alt="Raya Mandara: Sky Island Game Profile" />
 
 <br/><br/>
 
 <p>
-  <a href="#manifesto"><strong>01 Manifesto</strong></a>
-  &nbsp;&nbsp;/&nbsp;&nbsp;
-  <a href="#selected-work"><strong>02 Selected Work</strong></a>
-  &nbsp;&nbsp;/&nbsp;&nbsp;
-  <a href="#activity"><strong>03 Ledger</strong></a>
-  &nbsp;&nbsp;/&nbsp;&nbsp;
-  <a href="#toolbox"><strong>04 Toolbox</strong></a>
-  &nbsp;&nbsp;/&nbsp;&nbsp;
-  <a href="https://instagram.com/rayamandara"><strong>Instagram</strong></a>
-  &nbsp;&nbsp;/&nbsp;&nbsp;
-  <a href="https://github.com/RayaMandara?tab=repositories"><strong>Repositories</strong></a>
+  <a href="#stage-select"><img src="https://img.shields.io/badge/▶_STAGE_SELECT-0284C7?style=for-the-badge" alt="Stage Select"/></a>
+  <a href="#inventory"><img src="https://img.shields.io/badge/INVENTORY-38BDF8?style=for-the-badge&logoColor=0C4A6E" alt="Inventory"/></a>
+  <a href="#activity-radar"><img src="https://img.shields.io/badge/ACTIVITY_MAP-0EA5E9?style=for-the-badge" alt="Activity Map"/></a>
+  <a href="https://instagram.com/rayamandara"><img src="https://img.shields.io/badge/IG_@RAYAMANDARA-0C4A6E?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/></a>
 </p>
 
 </div>
 
 ---
 
-<a id="manifesto"></a>
-### `01 / MANIFESTO`
+<a id="stage-select"></a>
+## 🗺️ Stage Select (Click any card to play)
 
-## I build things to see how ideas hold up outside my head.
+Pick a floating island below to jump directly into the repository.
 
-I am **Raya**, a developer from Indonesia focused on turning rough concepts into working web products people can actually use. Most of what I know came from taking an interface apart, wiring the logic behind it, hitting a bug I did not expect, and rebuilding until it made sense.
-
-> **"A working rough draft teaches more than a spotless idea kept private."**
-
-Right now my focus is simple: sharpen interface craft, write clearer application logic, and keep learning in public across every repository I ship.
-
-- **Interface & layout:** shaping readable screens, strong visual rhythm, and thoughtful user flows.
-- **Full-stack fundamentals:** connecting frontend views with real data, routing, and clean database structure.
-- **Open experiments:** testing new tools, AI-assisted workflows, and interactive ideas without waiting for perfection.
-
----
-
-<a id="selected-work"></a>
-### `02 / SELECTED WORK`
-
-## Curated public repositories
-
+<div align="center">
 <table>
   <tr>
-    <td colspan="2">
-      <sub><strong>FEATURED / 01</strong> &nbsp;·&nbsp; COMMUNITY WEBSITE</sub>
-      <h3><a href="https://github.com/RayaMandara/Nexuz-Unity">Nexuz Unity</a></h3>
-      <p>A dedicated web platform built for the PPLG 2024 class community, designed as a shared home for class identity and updates.</p>
-      <a href="https://github.com/RayaMandara/Nexuz-Unity"><strong>Read repository</strong></a>
+    <td width="50%" align="center">
+      <a href="https://github.com/RayaMandara/Nexuz-Unity">
+        <img src="assets/stage-1.svg" width="100%" alt="Stage 1-1: Nexuz Unity" />
+      </a>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://github.com/RayaMandara/Library-Digital">
+        <img src="assets/stage-2.svg" width="100%" alt="Stage 1-2: Library Digital" />
+      </a>
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <sub><strong>02</strong> &nbsp;·&nbsp; MANAGEMENT APP</sub>
-      <h3><a href="https://github.com/RayaMandara/Library-Digital">Library Digital</a></h3>
-      <p>A digital library project exploring catalog browsing and book management workflows.</p>
-      <a href="https://github.com/RayaMandara/Library-Digital">Open source</a>
+    <td width="50%" align="center">
+      <a href="https://github.com/RayaMandara/Online-Shop">
+        <img src="assets/stage-3.svg" width="100%" alt="Stage 1-3: Online Shop" />
+      </a>
     </td>
-    <td width="50%" valign="top">
-      <sub><strong>03</strong> &nbsp;·&nbsp; E-COMMERCE</sub>
-      <h3><a href="https://github.com/RayaMandara/Online-Shop">Online Shop</a></h3>
-      <p>A storefront and product management build covering everyday shopping and admin flows.</p>
-      <a href="https://github.com/RayaMandara/Online-Shop">Open source</a>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2">
-      <sub><strong>04</strong> &nbsp;·&nbsp; SCHOOL PLATFORM</sub>
-      <h3><a href="https://github.com/RayaMandara/Bimbingan-Konseling">Bimbingan Konseling</a></h3>
-      <p>A web application supporting school guidance and counseling workflows with clearer structure for students and staff.</p>
-      <a href="https://github.com/RayaMandara/Bimbingan-Konseling">Open source</a>
+    <td width="50%" align="center">
+      <a href="https://github.com/RayaMandara/Bimbingan-Konseling">
+        <img src="assets/stage-4.svg" width="100%" alt="Stage 1-4: Bimbingan Konseling" />
+      </a>
     </td>
   </tr>
 </table>
-
-<p align="right">
-  <a href="https://github.com/RayaMandara?tab=repositories"><strong>View all public repositories</strong></a>
-</p>
+</div>
 
 ---
 
-<a id="activity"></a>
-### `03 / CONTRIBUTION LEDGER`
+<a id="inventory"></a>
+## 🎒 Interactive Loadout & Lore
 
-<div align="center">
+Click any panel below to open it.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg" />
-  <img alt="Raya Mandara rolling 365-day GitHub contribution ledger" src="assets/activity-light.svg" width="100%" />
-</picture>
-
-</div>
-
-<details>
-<summary><strong>About this ledger</strong></summary>
+<details open>
+<summary><strong>▶ OPEN INVENTORY (Equipped Languages, Frameworks &amp; Tools)</strong></summary>
 
 <br/>
 
-- Both light and dark SVGs are generated automatically by `generate_activity.py` via GitHub Actions (`.github/workflows/update-activity.yml`).
-- Data is parsed directly from GitHub's public contribution calendar in the `Asia/Makassar` timezone.
-- The script fails safely rather than publishing fabricated numbers if GitHub changes its markup.
+<div align="center">
+  <img src="assets/inventory-sky.svg" width="100%" alt="Raya Mandara Inventory Loadout: HTML, CSS, JS, TS, PHP, Python, React, Next.js, Tailwind CSS, Laravel, Git, GitHub, VS Code, Figma, MySQL" />
+</div>
+
+</details>
+
+<details>
+<summary><strong>▶ READ PLAYER LORE (About Raya)</strong></summary>
+
+<br/>
+
+- **Name:** Raya Mandara
+- **Home Server:** Indonesia (`Asia/Makassar`)
+- **Guild:** PPLG 2024
+- **Main Quest:** Turning rough ideas into working web apps people actually enjoy using.
+- **Side Quests:** Playing with UI layouts, game concepts, AI-assisted coding, and learning in public.
+
+> *"Every rough build drops XP for the next one."*
 
 </details>
 
 ---
 
-<a id="toolbox"></a>
-### `04 / TOOLBOX & COLOPHON`
+<a id="activity-radar"></a>
+## 📡 Activity Radar
 
-| Discipline | Tools & Technologies |
-| :--- | :--- |
-| **Languages** | HTML, CSS, JavaScript, TypeScript, PHP, Python |
-| **Frameworks** | React, Next.js, Tailwind CSS, Laravel |
-| **Workspace & Data** | Git, GitHub, VS Code, Figma, MySQL |
-| **Outside the editor** | Visual design details, interactive game ideas, AI-assisted coding workflows |
+A rolling 365-day map powered by GitHub's public contribution calendar.
+
+<div align="center">
+  <img src="assets/activity-sky.svg" width="100%" alt="Raya Mandara Sky Activity Map" />
+</div>
+
+<details>
+<summary><strong>How this map stays updated</strong></summary>
+
+<br/>
+
+GitHub Actions (`.github/workflows/update-activity.yml`) runs `generate_activity.py` daily in the `Asia/Makassar` timezone and refreshes `assets/activity-sky.svg` from GitHub's public contribution calendar.
+
+</details>
 
 <br/>
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg" />
-  <img alt="Have something worth building? Connect with Raya Mandara on Instagram or GitHub." src="assets/footer-light.svg" width="100%" />
-</picture>
+<a href="https://instagram.com/rayamandara">
+  <img src="assets/footer-sky.svg" width="100%" alt="Ready for Co-op Mode? Connect on Instagram @rayamandara" />
+</a>
 
 <br/><br/>
 
-<p>
-  <a href="https://instagram.com/rayamandara"><strong>Instagram (@rayamandara)</strong></a>
-  &nbsp;&nbsp;/&nbsp;&nbsp;
-  <a href="https://github.com/RayaMandara"><strong>GitHub (@RayaMandara)</strong></a>
-</p>
+<a href="https://instagram.com/rayamandara"><img src="https://img.shields.io/badge/Instagram-@rayamandara-0284C7?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/></a>
+&nbsp;
+<a href="https://github.com/RayaMandara?tab=repositories"><img src="https://img.shields.io/badge/All_Repositories-0C4A6E?style=for-the-badge&logo=github&logoColor=white" alt="All Repositories"/></a>
 
 </div>

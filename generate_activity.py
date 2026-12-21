@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate dual-theme (light + dark) editorial GitHub activity SVGs.
+"""Generate a sky-blue & white game-themed GitHub activity SVG.
 
 Source: https://github.com/users/<login>/contributions
 This is GitHub's public HTML fragment, not a documented API. The parser is
@@ -19,32 +19,19 @@ import urllib.request
 
 USERNAME = os.getenv("GITHUB_USERNAME", "RayaMandara")
 TIMEZONE = os.getenv("TIMEZONE", "Asia/Makassar")
-OUTPUT_DIR = Path("assets")
+OUTPUT = Path("assets/activity-sky.svg")
 
-THEMES: dict[str, dict[str, str | list[str]]] = {
-    "light": {
-        "bg": "#F4F1EA",
-        "ink": "#111110",
-        "muted": "#57534E",
-        "rule": "#CBC4B8",
-        "accent": "#D9480F",
-        "accent_text": "#B83B0A",
-        "grid": ["#E6E1D6", "#F7C5A8", "#F1925C", "#E05A20", "#9E2E06"],
-    },
-    "dark": {
-        "bg": "#0E0E0D",
-        "ink": "#F4F1EA",
-        "muted": "#A8A29E",
-        "rule": "#2B2825",
-        "accent": "#FF5A1F",
-        "accent_text": "#FF6B35",
-        "grid": ["#1C1A18", "#4D2312", "#8A3615", "#D9480F", "#FF6B35"],
-    },
-}
+BG = "#FFFFFF"
+NAVY = "#0C4A6E"
+SKY_DARK = "#0284C7"
+SKY = "#0EA5E9"
+SKY_SOFT = "#E0F2FE"
+MUTED = "#0369A1"
+GOLD = "#F59E0B"
+GRID = ["#F0F9FF", "#BAE6FD", "#7DD3FC", "#0EA5E9", "#0369A1"]
 
 
 def attrs_from_tag(tag: str) -> dict[str, str]:
-    """Extract HTML attributes from a single opening tag."""
     return {
         key.lower(): (v1 or v2 or v3)
         for key, v1, v2, v3 in re.findall(
@@ -64,7 +51,6 @@ def parse_count(text: str) -> int | None:
 
 
 def parse_tooltips(html: str) -> dict[str, str]:
-    """Map <tool-tip for="element-id"> text to its target cell ID."""
     tooltips: dict[str, str] = {}
     for match in re.finditer(r"<tool-tip\b([^>]*)>([\s\S]*?)</tool-tip>", html, re.I):
         attrs = attrs_from_tag(match.group(1))
@@ -76,7 +62,6 @@ def parse_tooltips(html: str) -> dict[str, str]:
 
 
 def parse_calendar(html: str) -> dict[date, int]:
-    """Parse both current GitHub table + <tool-tip> markup and older SVG rect markup."""
     result: dict[date, int] = {}
     tooltips_by_id = parse_tooltips(html)
 
@@ -153,7 +138,7 @@ def fetch_calendar(username: str, start: date, end: date) -> dict[date, int]:
     request = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "RayaMandara-ProfileActivity/2.0",
+            "User-Agent": "RayaMandara-SkyGameProfile/3.0",
             "Accept": "text/html",
         },
     )
@@ -210,22 +195,7 @@ def esc(value: str) -> str:
     )
 
 
-def render_svg(
-    counts: dict[date, int],
-    today: date,
-    timezone: str,
-    theme_name: str,
-) -> str:
-    theme = THEMES[theme_name]
-    bg = str(theme["bg"])
-    ink = str(theme["ink"])
-    muted = str(theme["muted"])
-    rule = str(theme["rule"])
-    accent = str(theme["accent"])
-    accent_text = str(theme["accent_text"])
-    grid = theme["grid"]
-    assert isinstance(grid, list)
-
+def render_svg(counts: dict[date, int], today: date, timezone: str) -> str:
     start = today - timedelta(days=364)
     days = [start + timedelta(days=i) for i in range(365)]
     grid_start = start - timedelta(days=(start.weekday() + 1) % 7)
@@ -236,62 +206,55 @@ def render_svg(
     current, longest = streaks(counts, today)
     active_days = sum(1 for day in days if counts.get(day, 0) > 0)
 
-    width, height = 1200, 410
-    cell, gap = 16, 4
+    width, height = 1120, 410
+    cell, gap = 15, 4
     graph_width = columns * (cell + gap) - gap
-    left = max(62, (width - graph_width) // 2 + 12)
-    top = 216
+    left = max(58, (width - graph_width) // 2 + 12)
+    top = 222
 
     mono = "ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace"
-    serif = "Georgia, 'Times New Roman', serif"
+    display = "'Trebuchet MS', 'Segoe UI', Arial, sans-serif"
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
-        f"<title>{esc(USERNAME)} GitHub ledger: {total} contributions, {current} day current streak, {longest} day longest streak</title>",
+        f"<title>{esc(USERNAME)} Sky Activity Map: {total} contributions, {current} day combo, {longest} day best run</title>",
         f"<desc>Rolling 365-day contribution calendar read from GitHub public profile data. Timezone: {esc(timezone)}.</desc>",
-        f'<rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" fill="{bg}" stroke="{rule}"/>',
-        f'<rect x="0" y="0" width="6" height="{height}" fill="{accent}"/>',
-        f'<text x="52" y="42" fill="{accent_text}" font-family="{mono}" font-size="11" font-weight="700" letter-spacing="1.8">03 / CONTRIBUTION LEDGER</text>',
-        f'<text x="{width - 52}" y="42" text-anchor="end" fill="{muted}" font-family="{mono}" font-size="11" letter-spacing="1.4">ROLLING 365 DAYS / {esc(timezone.upper())}</text>',
-        f'<line x1="52" y1="60" x2="{width - 52}" y2="60" stroke="{ink}" stroke-width="1.5"/>',
+        f'<rect x="6" y="8" width="{width - 12}" height="{height - 14}" rx="20" fill="{MUTED}" opacity="0.20"/>',
+        f'<rect x="2" y="2" width="{width - 12}" height="{height - 14}" rx="20" fill="{BG}" stroke="{NAVY}" stroke-width="3"/>',
+        f'<rect x="2" y="2" width="{width - 12}" height="52" rx="20" fill="{SKY}"/>',
+        f'<rect x="2" y="34" width="{width - 12}" height="20" fill="{SKY}"/>',
+        f'<text x="34" y="35" fill="#FFFFFF" font-family="{mono}" font-size="13" font-weight="700" letter-spacing="1.4">ACTIVITY RADAR // 365-DAY QUEST MAP</text>',
+        f'<text x="{width - 42}" y="35" text-anchor="end" fill="{SKY_SOFT}" font-family="{mono}" font-size="11" font-weight="700">{esc(timezone.upper())}</text>',
     ]
 
-    metrics = [
-        (52, "TOTAL CONTRIBUTIONS", f"{total:,}", "last 365 days"),
-        (332, "CURRENT STREAK", f"{current}d", "consecutive active days"),
-        (612, "LONGEST STREAK", f"{longest}d", "best run in this window"),
-        (892, "ACTIVE DAYS", str(active_days), "days with 1+ contribution"),
+    cards = [
+        (34, "TOTAL XP / COMMITS", f"{total:,}", "last 365 days", SKY_SOFT, SKY_DARK, NAVY),
+        (296, "CURRENT COMBO", f"{current}d", "daily streak", "#FEF3C7", "#D97706", "#92400E"),
+        (558, "BEST RUN", f"{longest}d", "longest streak", SKY_SOFT, SKY_DARK, NAVY),
+        (820, "DAYS ACTIVE", str(active_days), "days with 1+ action", SKY_SOFT, SKY_DARK, NAVY),
     ]
-    for idx, (x, label, value, note) in enumerate(metrics):
-        if idx > 0:
-            parts.append(
-                f'<line x1="{x - 24}" y1="84" x2="{x - 24}" y2="156" stroke="{rule}" stroke-width="1"/>'
-            )
-        value_color = accent_text if idx == 1 else ink
+    for x, label, value, note, fill, border, text_color in cards:
         parts.extend([
-            f'<text x="{x}" y="98" fill="{muted}" font-family="{mono}" font-size="10" font-weight="700" letter-spacing="1.4">{label}</text>',
-            f'<text x="{x}" y="138" fill="{value_color}" font-family="{serif}" font-size="40" font-weight="700">{value}</text>',
-            f'<text x="{x}" y="156" fill="{muted}" font-family="{mono}" font-size="10">{note}</text>',
+            f'<rect x="{x}" y="78" width="246" height="90" rx="14" fill="{fill}" stroke="{border}" stroke-width="2"/>',
+            f'<text x="{x + 18}" y="102" fill="{text_color}" font-family="{mono}" font-size="10" font-weight="700" letter-spacing="1">{label}</text>',
+            f'<text x="{x + 18}" y="140" fill="{text_color}" font-family="{display}" font-size="34" font-weight="900">{value}</text>',
+            f'<text x="{x + 18}" y="157" fill="{MUTED}" font-family="{mono}" font-size="10">{note}</text>',
         ])
-
-    parts.append(
-        f'<line x1="52" y1="178" x2="{width - 52}" y2="178" stroke="{rule}" stroke-width="1"/>'
-    )
 
     last_month_x = -999
     for day in days:
         if day.day == 1:
             x = left + ((day - grid_start).days // 7) * (cell + gap)
-            if x - last_month_x >= 34:
+            if x - last_month_x >= 32:
                 parts.append(
-                    f'<text x="{x}" y="{top - 12}" fill="{muted}" font-family="{mono}" font-size="10" letter-spacing="0.8">{day.strftime("%b").upper()}</text>'
+                    f'<text x="{x}" y="{top - 12}" fill="{MUTED}" font-family="{mono}" font-size="10" font-weight="700">{day.strftime("%b").upper()}</text>'
                 )
                 last_month_x = x
 
     for weekday, label in [(0, "MON"), (2, "WED"), (4, "FRI")]:
-        y = top + ((weekday + 1) % 7) * (cell + gap) + 12
+        y = top + ((weekday + 1) % 7) * (cell + gap) + 11
         parts.append(
-            f'<text x="{left - 12}" y="{y}" text-anchor="end" fill="{muted}" font-family="{mono}" font-size="9" letter-spacing="0.6">{label}</text>'
+            f'<text x="{left - 10}" y="{y}" text-anchor="end" fill="{MUTED}" font-family="{mono}" font-size="9" font-weight="700">{label}</text>'
         )
 
     for day in days:
@@ -301,36 +264,36 @@ def render_svg(
         x = left + col * (cell + gap)
         y = top + row * (cell + gap)
         if count == 0:
-            fill = grid[0]
+            fill = GRID[0]
         elif count <= 2:
-            fill = grid[1]
+            fill = GRID[1]
         elif count <= 5:
-            fill = grid[2]
+            fill = GRID[2]
         elif count <= 9:
-            fill = grid[3]
+            fill = GRID[3]
         else:
-            fill = grid[4]
+            fill = GRID[4]
         tooltip = f"{count} contribution{'s' if count != 1 else ''} on {day.strftime('%b %d, %Y')}"
         parts.append(
-            f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="1" fill="{fill}">'
+            f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="4" fill="{fill}" stroke="#BAE6FD" stroke-width="0.6">'
             f"<title>{esc(tooltip)}</title></rect>"
         )
 
-    legend_y = top + 7 * (cell + gap) + 28
+    legend_y = top + 7 * (cell + gap) + 26
     legend_right = left + graph_width
     legend_x = legend_right - 134
     parts.append(
-        f'<text x="{left}" y="{legend_y}" fill="{muted}" font-family="{mono}" font-size="10" letter-spacing="0.8">UPDATED {today.isoformat()} / SOURCE: GITHUB PUBLIC CALENDAR</text>'
+        f'<text x="{left}" y="{legend_y}" fill="{MUTED}" font-family="{mono}" font-size="10" font-weight="700">UPDATED {today.isoformat()}  •  LIVE FROM GITHUB PUBLIC CALENDAR</text>'
     )
     parts.append(
-        f'<text x="{legend_x - 10}" y="{legend_y}" text-anchor="end" fill="{muted}" font-family="{mono}" font-size="9">LESS</text>'
+        f'<text x="{legend_x - 8}" y="{legend_y}" text-anchor="end" fill="{MUTED}" font-family="{mono}" font-size="9" font-weight="700">LESS</text>'
     )
-    for i, color in enumerate(grid):
+    for i, color in enumerate(GRID):
         parts.append(
-            f'<rect x="{legend_x + i * 18}" y="{legend_y - 10}" width="13" height="13" rx="1" fill="{color}"/>'
+            f'<rect x="{legend_x + i * 18}" y="{legend_y - 10}" width="13" height="13" rx="3" fill="{color}" stroke="#0284C7" stroke-width="0.8"/>'
         )
     parts.append(
-        f'<text x="{legend_x + 96}" y="{legend_y}" fill="{muted}" font-family="{mono}" font-size="9">MORE</text>'
+        f'<text x="{legend_x + 96}" y="{legend_y}" fill="{MUTED}" font-family="{mono}" font-size="9" font-weight="700">MORE</text>'
     )
     parts.append("</svg>")
     return "\n".join(parts)
@@ -348,15 +311,11 @@ def main() -> None:
         day = start + timedelta(days=offset)
         counts.setdefault(day, 0)
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    for theme_name in ("light", "dark"):
-        output_path = OUTPUT_DIR / f"activity-{theme_name}.svg"
-        svg = render_svg(counts, today, TIMEZONE, theme_name)
-        output_path.write_text(svg, encoding="utf-8")
-        print(f"Updated {output_path}")
-
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    svg = render_svg(counts, today, TIMEZONE)
+    OUTPUT.write_text(svg, encoding="utf-8")
     print(
-        f"Total source contributions: {sum(counts.values())}; "
+        f"Updated {OUTPUT}: {sum(counts.values())} source contributions; "
         f"window {start} to {today} ({TIMEZONE})."
     )
 

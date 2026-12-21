@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-label="Stage 1-2: Library Digital book management project">
+  <title>Stage 1-2: Library Digital</title>
+  <defs>
+    <linearGradient id="s2bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <style>@media (prefers-reduced-motion: reduce) { animateTransform { display: none; } }</style>
+  </defs>
+  <rect x="6" y="8" width="548" height="206" rx="18" fill="#0369A1" opacity="0.22"/>
+  <rect x="2" y="2" width="548" height="206" rx="18" fill="#FFFFFF" stroke="#0C4A6E" stroke-width="3"/>
+  <rect x="18" y="18" width="150" height="174" rx="14" fill="url(#s2bg)" stroke="#0284C7" stroke-width="2"/>
+  <ellipse cx="128" cy="50" rx="22" ry="9" fill="#FFFFFF"/>
+  <!-- Floating stack of sky books -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-7; 0,0" dur="3.8s" repeatCount="indefinite"/>
+    <!-- Book 3 (bottom) -->
+    <rect x="42" y="132" width="102" height="24" rx="5" fill="#0284C7" stroke="#0C4A6E" stroke-width="2"/>
+    <rect x="48" y="137" width="84" height="5" rx="2" fill="#E0F2FE"/>
+    <!-- Book 2 (middle) -->
+    <rect x="50" y="106" width="88" height="24" rx="5" fill="#38BDF8" stroke="#0C4A6E" stroke-width="2"/>
+    <rect x="56" y="111" width="70" height="5" rx="2" fill="#FFFFFF"/>
+    <!-- Book 1 (top floating tilted) -->
+    <g transform="rotate(-6 93 84)">
+      <rect x="56" y="72" width="74" height="24" rx="5" fill="#FFFFFF" stroke="#0C4A6E" stroke-width="2"/>
+      <rect x="108" y="72" width="10" height="32" rx="2" fill="#F59E0B" stroke="#0C4A6E" stroke-width="1.5"/>
+    </g>
+    <!-- Sparkle star -->
+    <circle cx="48" cy="68" r="4" fill="#FBBF24" stroke="#0C4A6E" stroke-width="1.2"/>
+  </g>
+  <rect x="192" y="24" width="128" height="24" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="256" y="40" text-anchor="middle" fill="#0C4A6E" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" font-weight="700">STAGE 1-2</text>
+  <rect x="330" y="24" width="102" height="24" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="381" y="40" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700">CATALOG</text>
+  <text x="192" y="86" fill="#0C4A6E" font-family="'Trebuchet MS', 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="900">Library Digital</text>
+  <text x="192" y="114" fill="#0369A1" font-family="'Segoe UI', Arial, sans-serif" font-size="14">Digital library system exploring</text>
+  <text x="192" y="134" fill="#0369A1" font-family="'Segoe UI', Arial, sans-serif" font-size="14">book browsing and management.</text>
+  <rect x="192" y="152" width="166" height="36" rx="10" fill="#0284C7" stroke="#0C4A6E" stroke-width="2"/>
+  <text x="275" y="175" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="700">▶ OPEN REPO</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190" role="img" aria-label="Player 2 Join: connect with Raya Mandara on Instagram or GitHub">
+  <title>Raya Mandara Sky Island Footer</title>
+  <defs>
+    <linearGradient id="footerSky" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <clipPath id="footerClip">
+      <rect width="1200" height="190" rx="20"/>
+    </clipPath>
+    <style>
+      @media (prefers-reduced-motion: reduce) {
+        animate, animateTransform { display: none; }
+      }
+    </style>
+  </defs>
+  <g clip-path="url(#footerClip)">
+    <rect width="1200" height="190" fill="url(#footerSky)"/>
+    <!-- Cloud horizon puffs -->
+    <g fill="#FFFFFF" opacity="0.92">
+      <ellipse cx="140" cy="186" rx="160" ry="38"/>
+      <ellipse cx="420" cy="190" rx="180" ry="34"/>
+      <ellipse cx="740" cy="186" rx="190" ry="40"/>
+      <ellipse cx="1050" cy="188" rx="175" ry="36"/>
+    </g>
+    <!-- Floating coin icon -->
+    <g transform="translate(86, 86)">
+      <animateTransform attributeName="transform" type="translate" additive="sum" values="0,0; 0,-8; 0,0" dur="2.4s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="24" fill="#FBBF24" stroke="#0C4A6E" stroke-width="3"/>
+      <circle cx="0" cy="0" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+      <text x="0" y="7" text-anchor="middle" fill="#92400E" font-family="'Trebuchet MS', Arial, sans-serif" font-size="20" font-weight="900">★</text>
+    </g>
+
+    <text x="136" y="78" fill="#FFFFFF" font-family="'Trebuchet MS', 'Segoe UI', Arial, sans-serif" font-size="36" font-weight="900">READY FOR CO-OP MODE?</text>
+    <text x="136" y="112" fill="#E0F2FE" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600">Got a fun idea, project feedback, or want to build together? Say hi!</text>
+
+    <!-- Right-side arcade button plaque -->
+    <rect x="898" y="58" width="256" height="62" rx="16" fill="#0C4A6E" opacity="0.28"/>
+    <rect x="892" y="52" width="256" height="62" rx="16" fill="#FFFFFF" stroke="#0C4A6E" stroke-width="3"/>
+    <text x="1020" y="80" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.4">CONNECT AT</text>
+    <text x="1020" y="102" text-anchor="middle" fill="#0C4A6E" font-family="'Trebuchet MS', Arial, sans-serif" font-size="18" font-weight="900">IG @RAYAMANDARA</text>
+
+    <rect x="1.5" y="1.5" width="1197" height="187" rx="19" fill="none" stroke="#0C4A6E" stroke-width="3"/>
+  </g>
+</svg>
