@@ -1,0 +1,21 @@
+{
+  "width": 8,
+  "height": 6,
+  "grid": [
+    ["obsidian", "obsidian", "cyan", "cyan", "cyan", "cyan", "obsidian", "obsidian"],
+    ["obsidian", "cyan", "white", "obsidian", "obsidian", "cyan", "emerald", "obsidian"],
+    ["obsidian", "cyan", "cyan", "cyan", "cyan", "obsidian", "emerald", "obsidian"],
+    ["obsidian", "cyan", "obsidian", "cyan", "obsidian", "amber", "amber", "obsidian"],
+    ["obsidian", "cyan", "obsidian", "obsidian", "violet", "violet", "obsidian", "obsidian"],
+    ["obsidian", "obsidian", "slate", "slate", "slate", "slate", "obsidian", "obsidian"]
+  ],
+  "recent": [
+    {
+      "user": "RayaMandara",
+      "x": 2,
+      "y": 1,
+      "color": "white",
+      "timestamp": "2026-12-21T14:44:00+08:00"
+    }
+  ]
+}

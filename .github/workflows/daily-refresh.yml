@@ -1,0 +1,38 @@
+name: Daily Refresh
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate living hero and 3D topography
+        run: |
+          python scripts/generate_hero.py
+          python scripts/generate_topo.py
+
+      - name: Commit updated SVGs if changed
+        run: |
+          if git diff --quiet assets/hero-dark.svg assets/hero-light.svg assets/topo-dark.svg assets/topo-light.svg; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/hero-dark.svg assets/hero-light.svg assets/topo-dark.svg assets/topo-light.svg
+          git commit -m "chore: refresh living hero and contribution topography"
+          git push

@@ -1,0 +1,71 @@
+name: Multiplayer Pixel Canvas
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  paint-pixel:
+    if: startsWith(github.event.issue.title, 'paint|')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate and apply pixel update
+        id: paint
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+        run: |
+          python scripts/update_canvas.py \
+            --title "$ISSUE_TITLE" \
+            --user "$ISSUE_USER" \
+            --result-file result.json
+          python -c 'import json, os; r = json.load(open("result.json")); print("ok=" + str(r["ok"]).lower()); print("msg=" + r["message"])' >> "$GITHUB_OUTPUT"
+
+      - name: Commit updated canvas if changed
+        if: steps.paint.outputs.ok == 'true'
+        run: |
+          if git diff --quiet data/canvas.json assets/canvas.svg README.md; then
+            echo "Canvas unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/canvas.json assets/canvas.svg README.md
+          git commit -m "chore: update pixel canvas from issue #${{ github.event.issue.number }}"
+          git push
+
+      - name: Comment and close issue
+        uses: actions/github-script@v7
+        env:
+          PAINT_OK: ${{ steps.paint.outputs.ok }}
+          PAINT_MSG: ${{ steps.paint.outputs.msg }}
+        with:
+          script: |
+            const ok = process.env.PAINT_OK === 'true';
+            const body = ok
+              ? `${process.env.PAINT_MSG}\n\nThanks for painting on my GitHub profile! Your pixel is now live on \`main\`.`
+              : `Could not apply pixel update: ${process.env.PAINT_MSG}\n\nExample valid title: \`paint|x=2|y=3|color=cyan\``;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+            });
