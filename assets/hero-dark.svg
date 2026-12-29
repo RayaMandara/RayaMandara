@@ -1,32 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img">
-  <title>Raya Mandara - Paper Zine profile header (dark)</title>
-  <defs>
-    <clipPath id="hClip"><rect width="1200" height="430" rx="18"/></clipPath>
-    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#E8F3FC" fill-opacity="0.10"/>
-    </pattern>
-  </defs>
-  <g clip-path="url(#hClip)">
-    <rect width="1200" height="430" fill="#0C1B2E"/>
-    <rect width="1200" height="430" fill="url(#dots)"/>
-
-    <!-- washi tape: purpose = collage layer that separates header from page -->
-    <rect x="-30" y="-8" width="180" height="28" fill="#38BDF8" fill-opacity="0.5" transform="rotate(-3 60 6)"/>
-    <rect x="1050" y="-8" width="150" height="28" fill="#38BDF8" fill-opacity="0.32" transform="rotate(4 1125 6)"/>
-
-    <!-- left column -->
-    <text x="48" y="74" font-family="'Courier New', ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="3.4" fill="#38BDF8">PROFIL GITHUB / @RayaMandara</text>
-    <text x="46" y="152" font-family="'Arial Black', 'Arial Bold', Arial, sans-serif" font-size="62" letter-spacing="-1.5" fill="#38BDF8">RAYA</text>
-    <text x="46" y="210" font-family="'Arial Black', 'Arial Bold', Arial, sans-serif" font-size="62" letter-spacing="-1.5" fill="#38BDF8">MANDARA</text>
-    <path d="M48 233 C 112 225, 176 241, 236 232 S 356 228, 420 234" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
-    <text x="48" y="274" font-family="'Courier New', ui-monospace, monospace" font-size="17" font-weight="700" fill="#38BDF8">bikin ide kasar jadi web yang jalan</text>
-    <text x="48" y="308" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#9FB6CE">student yang ngoding web app dari Indonesia, kerja pakai waktu WITA.</text>
-    <text x="48" y="352" font-family="'Courier New', ui-monospace, monospace" font-size="14" font-weight="700" fill="#E8F3FC">repositories   ·   instagram @rayamandara</text>
-
-    <!-- right column: stickers -->
-    <g transform="rotate(-4 999 85)"><rect x="875" y="56" width="254" height="66" rx="10" fill="#E8F3FC" fill-opacity="0.16"/><rect x="872" y="52" width="254" height="66" rx="10" fill="#13293F" stroke="#E8F3FC" stroke-width="2"/><text x="888" y="77" font-family="'Courier New', ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="2" fill="#38BDF8">SEKARANG</text><text x="888" y="102" font-family="'Courier New', ui-monospace, monospace" font-size="17" font-weight="700" fill="#E8F3FC">29 DES · 09:42 WITA</text></g>
-    <g transform="rotate(3 1013 185)"><rect x="889" y="152" width="254" height="74" rx="10" fill="#E8F3FC" fill-opacity="0.16"/><rect x="886" y="148" width="254" height="74" rx="10" fill="#13293F" stroke="#E8F3FC" stroke-width="2"/><text x="902" y="173" font-family="'Courier New', ui-monospace, monospace" font-size="10" font-weight="700" letter-spacing="2" fill="#38BDF8">LAGI FOKUS</text><text x="902" y="196" font-family="'Courier New', ui-monospace, monospace" font-size="15" font-weight="700" fill="#E8F3FC">Web apps, UI &amp; automation</text></g>
-    <g transform="rotate(-7 966 302)"><circle cx="969" cy="306" r="50" fill="#E8F3FC" fill-opacity="0.16"/><circle cx="966" cy="302" r="50" fill="#13293F" stroke="#E8F3FC" stroke-width="2" stroke-dasharray="6 5"/><text x="966" y="298" text-anchor="middle" font-family="'Arial Black', 'Arial Bold', Arial, sans-serif" font-size="17" fill="#E8F3FC">PPLG</text><text x="966" y="320" text-anchor="middle" font-family="'Arial Black', 'Arial Bold', Arial, sans-serif" font-size="17" fill="#38BDF8">’24</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="372" viewBox="0 0 960 372" role="img">
+  <title>Raya Mandara | Bengkel Web</title>
+  <rect width="960" height="372" fill="#211A18"/>
+  <path d="M36 62H924M36 315H924" stroke="#957D71"/>
+  <g font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#FAEBDD">
+    <text x="36" y="45">Bengkel Web</text>
+    <text x="924" y="45" text-anchor="end">@RayaMandara</text>
+    <text x="36" y="352">PPLG 2024</text>
+    <text x="924" y="352" text-anchor="end">Indonesia · WITA</text>
   </g>
-  <rect x="0.75" y="0.75" width="1198.5" height="428.5" rx="18" fill="none" stroke="#E8F3FC" stroke-width="1.5"/>
+  <g fill="#FAEBDD" font-family="Georgia, 'Times New Roman', serif" font-size="121" font-weight="700" letter-spacing="-6">
+    <text x="31" y="168">Raya</text>
+    <text x="31" y="282">Mandara</text>
+  </g>
+  <g transform="translate(647 78)">
+    <path d="M32 0H276V216H0V32Z" fill="#382B27"/>
+    <path d="M0 184H32V152H64V120H96V88H128V56H160V24H192V56H224V88H256V216H0Z" fill="#FF927A"/>
+    <path d="M32 184H64V216H32ZM96 152H128V184H96ZM160 120H192V152H160ZM224 88H256V120H224Z" fill="#211A18"/>
+    <path d="M0 32H32V0M244 0H276V32M276 184V216H244" fill="none" stroke="#957D71" stroke-width="2"/>
+    <rect x="224" y="24" width="32" height="32" fill="#FAEBDD"/>
+  </g>
 </svg>

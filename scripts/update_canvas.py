@@ -50,108 +50,97 @@ def parse_paint_command(title: str) -> tuple[int, int, str] | tuple[None, None, 
 
 
 def render_canvas_svg(data: dict) -> str:
-    pal = THEME["light"]
     c_cfg = CONFIG["canvas"]
-    palette: dict[str, str] = c_cfg["palette"]
+    palette = c_cfg["palette"]
     w, h = int(c_cfg["width"]), int(c_cfg["height"])
-    cell, gap = 74, 8
-    pad_x, pad_y = 66, 86
-    svg_w = pad_x * 2 + w * cell + (w - 1) * gap
-    svg_h = pad_y + h * cell + (h - 1) * gap + 78
-
+    cell, pitch = 65, 74
+    left, top = 74, 53
+    svg_w = left + w * pitch + 27
+    svg_h = top + h * pitch + 27
     recent = data.get("recent", [])
     latest = recent[0] if recent else None
-    tiles: list[str] = []
+    tiles = []
 
-    for x in range(w):
-        cx = pad_x + x * (cell + gap) + cell // 2
-        tiles.append(f'<text x="{cx}" y="{pad_y - 14}" text-anchor="middle" class="mono" font-size="11" fill="{pal["muted"]}">{x}</text>')
-    for y in range(h):
-        cy = pad_y + y * (cell + gap) + cell // 2 + 4
-        tiles.append(f'<text x="{pad_x - 20}" y="{cy}" text-anchor="end" class="mono" font-size="11" fill="{pal["muted"]}">{y}</text>')
-
-    grid = data["grid"]
-    for y in range(h):
-        for x in range(w):
-            color_name = grid[y][x] if grid[y][x] in palette else "obsidian"
-            hex_col = palette[color_name]
-            px = pad_x + x * (cell + gap)
-            py = pad_y + y * (cell + gap)
-            is_last = bool(latest and latest.get("x") == x and latest.get("y") == y)
-            stroke = pal["sky"] if is_last else pal["ink"]
-            sw = "2.5" if is_last else "1.5"
-            cls = ' class="latest"' if is_last else ""
-            tip = escape(f"({x},{y}) = {color_name} ({hex_col})")
+    for y, row in enumerate(data["grid"]):
+        for x, color in enumerate(row):
+            color = color if color in palette else "obsidian"
+            px, py = left + x * pitch, top + y * pitch
+            is_latest = latest and latest.get("x") == x and latest.get("y") == y
             tiles.append(
-                f'<rect{cls} x="{px}" y="{py}" width="{cell}" height="{cell}" rx="10" '
-                f'fill="{hex_col}" stroke="{stroke}" stroke-width="{sw}"><title>{tip}</title></rect>'
+                f'<rect x="{px}" y="{py}" width="{cell}" height="{cell}" fill="{palette[color]}">'
+                f'<title>({x},{y}) · {escape(color)}</title></rect>'
             )
+            if is_latest:
+                tiles.append(
+                    f'<path d="M{px + 45} {py + 7}h13v13Z" fill="#FFF" stroke="#251B18" stroke-width="2"/>'
+                )
 
-    ticker_parts = [f"@{escape(r['user'])} ({r['x']},{r['y']} {escape(r['color'])})" for r in recent[:5]]
-    ticker = "  |  ".join(ticker_parts) if ticker_parts else "No painters yet. Claim the first pixel!"
-    footer_y = pad_y + h * cell + (h - 1) * gap + 42
+    labels = [
+        f'<text x="{left + x * pitch + cell / 2}" y="35">{x}</text>'
+        for x in range(w)
+    ] + [
+        f'<text x="38" y="{top + y * pitch + 42}">{y}</text>'
+        for y in range(h)
+    ]
+    title = f"Kanvas bersama {w} × {h}"
+    if latest:
+        title += f" · Terakhir diwarnai oleh @{latest['user']} ({latest['x']},{latest['y']})"
 
+    light, dark = THEME["light"], THEME["dark"]
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{svg_w}" height="{svg_h}" viewBox="0 0 {svg_w} {svg_h}" role="img">
-  <title>{escape(CONFIG['username'])} Live Multiplayer Pixel Canvas ({w}x{h})</title>
-  <defs>
-    <clipPath id="cClip"><rect width="{svg_w}" height="{svg_h}" rx="16"/></clipPath>
-    <style>
-      .mono {{ font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }}
-      .latest {{ animation: ping 2s ease-in-out infinite; }}
-      @keyframes ping {{ 0%, 100% {{ stroke-opacity: 1; }} 50% {{ stroke-opacity: 0.35; }} }}
-      @media (prefers-reduced-motion: reduce) {{ .latest {{ animation: none; }} }}
-    </style>
-  </defs>
-  <g clip-path="url(#cClip)">
-    <rect width="{svg_w}" height="{svg_h}" fill="{pal["bg"]}"/>
-    <text x="{pad_x}" y="42" class="mono" font-size="13" font-weight="700" fill="{pal["acc"]}" letter-spacing="1.4">KANVAS BERSAMA ({w}x{h})</text>
-    <text x="{svg_w - pad_x}" y="42" text-anchor="end" class="mono" font-size="11" fill="{pal["ink"]}">DI-GERAKKAN OLEH GITHUB ISSUES</text>
-    <line x1="{pad_x}" y1="56" x2="{svg_w - pad_x}" y2="56" stroke="{pal["muted"]}" stroke-width="1.4"/>
-    {''.join(tiles)}
-    <rect x="{pad_x}" y="{footer_y - 22}" width="{svg_w - pad_x * 2}" height="38" rx="8" fill="{pal["sticker"]}" stroke="{pal["ink"]}" stroke-width="1.4"/>
-    <text x="{pad_x + 16}" y="{footer_y + 1}" class="mono" font-size="11" fill="{pal["muted"]}">TERAKHIR: {ticker}</text>
-  </g>
-  <rect x="0.75" y="0.75" width="{svg_w - 1.5}" height="{svg_h - 1.5}" rx="16" fill="none" stroke="{pal["line"]}" stroke-width="1.5"/>
-</svg>'''
+  <title>{escape(title)}</title>
+  <style>
+    .surface {{ fill: {light["bg"]}; }}
+    .coordinates {{ fill: {light["ink"]}; }}
+    @media (prefers-color-scheme: dark) {{
+      .surface {{ fill: {dark["bg"]}; }}
+      .coordinates {{ fill: {dark["ink"]}; }}
+    }}
+  </style>
+  <rect class="surface" width="{svg_w}" height="{svg_h}"/>
+  <g class="coordinates" text-anchor="middle" font-family="Arial, sans-serif" font-size="24">{"".join(labels)}</g>
+  {"".join(tiles)}
+</svg>
+'''
 
 
 def issue_url(x: int, y: int, color: str) -> str:
     repo = CONFIG["repo"]
     title = f"paint|x={x}|y={y}|color={color}"
-    body = "Click+Submit+to+paint+this+pixel+on+my+profile!"
-    return f"https://github.com/{repo}/issues/new?title={quote(title, safe='|=')}&body={body}"
+    body = "Perintah untuk menggambar satu piksel berisi koordinat dan warna di judul Issue."
+    return f"https://github.com/{repo}/issues/new?title={quote(title, safe='')}&body={quote(body)}"
 
 
 def build_readme_block() -> str:
     c_cfg = CONFIG["canvas"]
-    palette: dict[str, str] = c_cfg["palette"]
+    colors = tuple(c_cfg["palette"])
     w, h = int(c_cfg["width"]), int(c_cfg["height"])
-    swatch_line = " &nbsp; ".join(f"`{name}` (`{hx}`)" for name, hx in palette.items())
-    rows = [
-        "| " + " | ".join(
-            f"[`{x},{y}`]({issue_url(x, y, ['cyan','emerald','amber','rose','violet','white','slate','obsidian'][x % len(palette)])})"
-            for x in range(w)
-        ) + " |"
-        for y in range(h)
-    ]
-    header = "| " + " | ".join(f"x={x}" for x in range(w)) + " |"
-    sep = "| " + " | ".join(":---:" for _ in range(w)) + " |"
-    color_links = " · ".join(
-        f"[**{col}**]({issue_url(2, 3, col)})" for col in palette
-    )
+    quick_x, quick_y = w // 2 - 1, h // 2
+    color_links = " · ".join(f"[{color}]({issue_url(quick_x, quick_y, color)})" for color in colors)
+    rows = []
+    for y in range(h):
+        links = " · ".join(f"[{x},{y}]({issue_url(x, y, colors[0])})" for x in range(w))
+        rows.append(f"**Baris {y}** · {links}")
 
     return "\n".join([
         START_MARKER,
-        '<div align="center"><img src="assets/canvas.svg" width="100%" alt="Kanvas piksel 8x6 barengan" /></div>',
+        f'<img src="assets/canvas.svg" width="100%" alt="Papan piksel {w} kolom dan {h} baris. Sudut putih menandai piksel terakhir.">',
         "",
-        "<details><summary><strong>Catat satu piksel (buka GitHub Issue yang sudah terisi)</strong></summary>",
+        f"Coba kotak **({quick_x},{quick_y})** · {color_links}",
         "",
-        f"**Palet:** {swatch_line}",
-        f"**Pilih warna cepat di `(2,3)`:** {color_links}",
+        "<details>",
+        "<summary>Pilih koordinat lain</summary>",
         "",
-        "**Atau klik koordinat mana pun untuk membuka Issue siap kirim (ubah `color=` dulu):**",
-        "", header, sep, *rows, "", "</details>", END_MARKER,
+        "Klik koordinat, lalu ubah nilai `color` di judul Issue sebelum mengirimnya.",
+        "",
+        "Warna yang tersedia · " + ", ".join(f"`{color}`" for color in colors),
+        "",
+        "\n\n".join(rows),
+        "",
+        "</details>",
+        END_MARKER,
     ])
+
 
 
 def inject_readme(block: str) -> None:

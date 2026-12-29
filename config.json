@@ -9,24 +9,20 @@
   "topo_weeks": 14,
   "theme": {
     "light": {
-      "bg": "#EAF4FE",
-      "ink": "#0F2440",
-      "muted": "#46596F",
-      "acc": "#0369A1",
-      "sky": "#0284C7",
-      "tape": "#38BDF8",
-      "sticker": "#FFFFFF",
-      "line": "#0F2440"
+      "bg": "#F6EEE3",
+      "ink": "#251B18",
+      "muted": "#67534C",
+      "acc": "#A73520",
+      "sticker": "#E9DACB",
+      "line": "#927B6E"
     },
     "dark": {
-      "bg": "#0C1B2E",
-      "ink": "#E8F3FC",
-      "muted": "#9FB6CE",
-      "acc": "#38BDF8",
-      "sky": "#38BDF8",
-      "tape": "#38BDF8",
-      "sticker": "#13293F",
-      "line": "#E8F3FC"
+      "bg": "#211A18",
+      "ink": "#FAEBDD",
+      "muted": "#C9B1A5",
+      "acc": "#FF927A",
+      "sticker": "#382B27",
+      "line": "#957D71"
     }
   },
   "canvas": {

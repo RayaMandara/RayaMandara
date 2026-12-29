@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Regenerate living hero and 3D topography
+      - name: Render profile cover and contribution calendar
         run: |
           python scripts/generate_hero.py
           python scripts/generate_topo.py
@@ -34,5 +34,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/hero-dark.svg assets/hero-light.svg assets/topo-dark.svg assets/topo-light.svg
-          git commit -m "chore: refresh living hero and contribution topography"
+          git commit -m "chore: refresh profile graphics"
           git push
