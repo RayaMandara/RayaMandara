@@ -1,38 +1,56 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/senja.jpg">
-  <img src="assets/pagi.jpg" width="100%" alt="Raya Mandara. Meja komputer di bawah pohon, menghadap laut dan pegunungan.">
-</picture>
+<img src="assets/raya.webp" width="100%" alt="Raya Mandara di atas kota pesisir, dengan kereta yang melintas di bawah cahaya bulan">
 
-**Halo, aku Raya.** Aku pelajar PPLG angkatan 2024 dari Indonesia. Aku bikin aplikasi web dan suka ngulik detail kecil, sampai ke bunyi tiap tombol di tes mengetik buatanku.
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/intro-static.svg">
+    <img src="assets/intro.svg" width="470" alt="Web developer dari Indonesia">
+  </picture>
+</p>
 
-[Instagram](https://instagram.com/rayamandara) · [Semua repositori](https://github.com/RayaMandara?tab=repositories) · [Nexuz Unity, situs kelasku](https://nexuz-unity.vercel.app/)
+<p align="center">
+  Aku Raya, pelajar PPLG angkatan 2024. Aku suka ngulik cara orang berinteraksi dengan web, dari bunyi tiap tombol sampai cara menjelajahi album kelas.
+</p>
 
-## SamTypeShii
+<p align="center">
+  <img src="assets/icons/typescript.svg" width="42" alt="TypeScript" title="TypeScript">
+  <img src="assets/icons/react.svg" width="42" alt="React" title="React">
+  <img src="assets/icons/nextdotjs.svg" width="42" alt="Next.js" title="Next.js">
+  <img src="assets/icons/tailwindcss.svg" width="42" alt="Tailwind CSS" title="Tailwind CSS">
+  <img src="assets/icons/php.svg" width="42" alt="PHP" title="PHP">
+  <img src="assets/icons/laravel.svg" width="42" alt="Laravel" title="Laravel">
+  <img src="assets/icons/mysql.svg" width="42" alt="MySQL" title="MySQL">
+  <img src="assets/icons/python.svg" width="42" alt="Python" title="Python">
+  <img src="assets/icons/git.svg" width="42" alt="Git" title="Git">
+  <img src="assets/icons/figma.svg" width="42" alt="Figma" title="Figma">
+</p>
 
-Coba ketik beberapa kata dalam bahasa Indonesia atau Inggris. Keyboard 3D di layar menunjukkan jari yang perlu kamu pakai. Suara ketukannya berasal dari rekaman keyboard mekanis.
+## Proyek pilihan
 
-**[Coba tes mengetik](https://samtypeshii.vercel.app/)** · [Lihat kode TypeScript](https://github.com/RayaMandara/TypeSpeed)
+<!-- latest:start -->
+Push terbaru · [Nexuz Unity](https://github.com/RayaMandara/Nexuz-Unity/commits) · 29 Des 2026
+<!-- latest:end -->
 
-## YggdrasilMemory
+<p align="center">
+  <a href="https://samtypeshii.vercel.app/"><img src="assets/typing.webp" width="49%" alt="Coba SamTypeShii, tes mengetik dengan panduan posisi jari"></a>
+  <a href="https://nexuz-unity.vercel.app/"><img src="assets/nexuz.webp" width="49%" alt="Buka Nexuz Unity, album kelas dengan foto yang mengorbit"></a>
+</p>
 
-Kalau aku pindah dari satu agen coding ke agen lain, bagaimana caranya supaya keputusan proyek ikut terbawa?
+**[SamTypeShii](https://samtypeshii.vercel.app/)** · Latihan mengetik dalam bahasa Indonesia atau Inggris. Keyboard 3D menunjukkan posisi jari dan memutar rekaman suara tombol mekanis. [Kode sumber](https://github.com/RayaMandara/TypeSpeed)
 
-YggdrasilMemory menyimpan catatan kemajuan, tugas, dan keputusan di komputer sendiri. Lewat MCP, beberapa agen bisa membaca catatan yang sama dan melanjutkan pekerjaan dari titik terakhir.
+**[Nexuz Unity](https://nexuz-unity.vercel.app/)** · Album digital kelas PPLG 2024. Pilih titik di orbit untuk membuka galeri, membaca cerita kelas, atau bermain tebak teman. [Kode sumber](https://github.com/RayaMandara/Nexuz-Unity)
 
-**[Baca panduan YggdrasilMemory](https://github.com/RayaMandara/YggdrasilMemory#readme)**
+**[YggdrasilMemory](https://github.com/RayaMandara/YggdrasilMemory)** · Alat lokal untuk berbagi catatan proyek lewat MCP. Saat berganti agen coding, aku bisa melanjutkan dari keputusan dan tugas terakhir.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/topo-dark.svg">
-  <img src="assets/topo-light.svg" width="100%" alt="Kontribusi GitHub selama 14 minggu. Warna yang makin pekat menunjukkan lebih banyak kontribusi.">
-</picture>
+## Kota kontribusi
 
-<details>
-<summary>Bagaimana profil ini berubah?</summary>
+Satu petak mewakili satu hari. Makin banyak kontribusi, makin tinggi gedungnya.
 
-Tema terang menampilkan suasana pagi. Saat tema gelap aktif, lentera menyala dan si kucing tidur. Kamu bisa melihat kedua ilustrasinya di sini.
+<img src="assets/city.svg" width="100%" alt="Kota 3D dari riwayat kontribusi GitHub Raya selama 24 minggu terakhir">
 
-[Suasana pagi](assets/pagi.jpg) · [Suasana senja](assets/senja.jpg)
+<p align="center">
+  <a href="https://github.com/RayaMandara?tab=repositories">Semua repositori</a> ·
+  <a href="https://github.com/RayaMandara/RayaMandara/blob/main/scripts/generate_topo.py">Kode kota 3D</a> ·
+  <a href="https://instagram.com/rayamandara">Instagram</a>
+</p>
 
-GitHub Actions menjalankan [skrip Python ini](https://github.com/RayaMandara/RayaMandara/blob/main/scripts/generate_topo.py) setiap enam jam untuk menggambar ulang kalender kontribusi.
-
-</details>
+<img src="assets/skyline.webp" width="100%" alt="Kereta malam melintasi teluk di bawah cahaya bulan">

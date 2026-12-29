@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Render the public GitHub contribution calendar in light and dark."""
+"""Draw a rolling isometric city from public GitHub contributions."""
 
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta, timezone
-from html import escape
+from math import log2
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import json
@@ -14,10 +14,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
-THEME = CONFIG["theme"]
-
-WEEKDAYS = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"]
-MONTHS = ["JAN", "FEB", "MAR", "APR", "MEI", "JUN", "JUL", "AGU", "SEP", "OKT", "NOV", "DES"]
+MONTHS = "Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des".split()
 
 
 def get_local_now() -> datetime:
@@ -35,14 +32,14 @@ def parse_count(text: str) -> int | None:
     return int(m.group(1).replace(",", "")) if m else None
 
 
-def fetch_contributions(username: str, start: date, end: date) -> tuple[dict[date, int], bool]:
-    url = f"https://github.com/users/{username}/contributions?from={start}&to={end}"
-    req = urllib.request.Request(url, headers={"User-Agent": "RayaMandara-StampCard/2.0"})
+def fetch_year(username: str, year: int) -> dict[date, int]:
+    url = f"https://github.com/users/{username}/contributions?from={year}-01-01&to={year}-12-31"
+    req = urllib.request.Request(url, headers={"User-Agent": "RayaMandara-Profile/3.0"})
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             page = resp.read().decode("utf-8", errors="replace")
     except (urllib.error.URLError, TimeoutError, OSError):
-        return {}, False
+        return {}
 
     tips = {}
     for m in re.finditer(r"<tool-tip\b[^>]*for=[\"']([^\"']+)[\"'][^>]*>([\s\S]*?)</tool-tip>", page, re.I):
@@ -66,76 +63,74 @@ def fetch_contributions(username: str, start: date, end: date) -> tuple[dict[dat
             count = 0 if (lvl and lvl.group(1) == "0") else parse_count(re.sub(r"<[^>]+>", " ", block))
         if count is not None:
             counts[day] = count
-    if len(counts) < 300:
-        return {}, False
-    return counts, True
+    return counts
 
 
-def level(n: int) -> int:
-    return 0 if n == 0 else (1 if n <= 2 else (2 if n <= 5 else (3 if n <= 9 else 4)))
+def tower(day: date, count: int, x: int, y: int) -> str:
+    height = 0 if not count else 9 + round(22 * log2(count + 1))
+    roof = "#143767"
+    faces = ""
+    if count:
+        roof = "#98fcff" if count >= 10 else "#3edbff"
+        windows = " ".join(f"M-22 {row}l18 9 M4 {row+9}l18 -5" for row in range(6, height-2, 7))
+        faces = f"""
+    <path d="M-26 0l26 12v{height}l-26 -12Z" fill="#1762cb"/>
+    <path d="M0 12l26 -7v{height}l-26 7Z" fill="#092f86"/>
+    <path d="{windows}" stroke="#6eeaff" stroke-width="2" stroke-dasharray="3 3" opacity=".78"/>"""
+    return f"""  <g transform="translate({x} {y-height})">
+    <title>{day}: {count} kontribusi</title>{faces}
+    <path d="M-26 0l26 -7 26 12 -26 7Z" fill="{roof}"/>
+  </g>"""
 
 
-def render_card(counts: dict[date, int], live: bool, now: datetime, theme: str) -> str:
-    pal = THEME[theme]
-    weeks = int(CONFIG["topo_weeks"])
-    today = now.date()
-    grid_start = today - timedelta(days=today.weekday() + (weeks - 1) * 7)
-    total = sum(counts.get(today - timedelta(days=i), 0) for i in range(365))
-    summary = f"{total:,} kontribusi dalam 365 hari" if live else "Data GitHub belum tersedia"
-    marks = []
+def label(day: date) -> str:
+    return f"{day.day} {MONTHS[day.month-1]} {day.year}"
 
-    if live:
-        for week in range(weeks):
-            column_start = grid_start + timedelta(weeks=week)
-            x = 94 + 44 * week
-            if week == 0 or column_start.month != (column_start - timedelta(weeks=1)).month:
-                month = MONTHS[column_start.month - 1].title()
-                marks.append(f'<text x="{x}" y="106" fill="{pal["muted"]}">{month}</text>')
-            for row in range(7):
-                day = column_start + timedelta(days=row)
-                if day > today:
-                    break
-                count = counts.get(day, 0)
-                y = 119 + row * 24
-                fill = pal["acc"] if count else pal["sticker"]
-                opacity = (1, .38, .57, .78, 1)[level(count)]
-                outline = pal["ink"] if day == today else "none"
-                marks.append(
-                    f'<rect x="{x}" y="{y}" width="37" height="18" fill="{fill}" '
-                    f'fill-opacity="{opacity}" stroke="{outline}"><title>{day}: {count} kontribusi</title></rect>'
-                )
 
-        for row in (0, 2, 4, 6):
-            marks.append(f'<text x="32" y="{134 + row * 24}" fill="{pal["muted"]}">{WEEKDAYS[row]}</text>')
-    else:
-        marks.append(f'<text x="32" y="181" fill="{pal["muted"]}">Grafik tampil setelah data berhasil dimuat.</text>')
-
-    detail = f"{weeks} minggu · diperbarui {today:%d-%m-%Y}" if live else "Cek kalender kontribusi di profil GitHub."
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="768" height="328" viewBox="0 0 768 328" role="img">
-  <title>{escape(summary)}</title>
-  <rect width="768" height="328" fill="{pal["bg"]}"/>
-  <path d="M32 76H736M32 281H736" stroke="{pal["line"]}"/>
-  <g font-family="Arial, sans-serif" fill="{pal["ink"]}">
-    <text x="32" y="55" font-size="33" font-weight="700">{escape(summary)}</text>
-    <g font-size="19">{"".join(marks)}</g>
-    <text x="32" y="312" font-size="20" fill="{pal["muted"]}">{escape(detail)}</text>
+def render_city(counts: dict[date, int], today: date, weeks: int) -> str:
+    start = today - timedelta(days=weeks * 7 - 1)
+    days = [start + timedelta(days=i) for i in range(weeks * 7)]
+    total = sum(counts[day] for day in days)
+    active = sum(counts[day] > 0 for day in days)
+    peak = max(counts[day] for day in days)
+    origin = 26 + round(22 * log2(peak + 1))
+    width = 30 * (weeks + 8)
+    height = origin + 8 * (weeks - 1) + 14 * 6 + 40
+    blocks = []
+    for index, day in enumerate(days):
+        week, row = divmod(index, 7)
+        x = 225 + 30 * (week - row)
+        y = origin + 8 * week + 14 * row
+        blocks.append(tower(day, counts[day], x, y))
+    period = f"{label(start)} sampai {label(today)}"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">
+  <title>{total} kontribusi dalam {active} hari aktif</title>
+  <desc>{period}. Satu petak per hari, gedung lebih tinggi berarti lebih banyak kontribusi.</desc>
+  <rect width="{width}" height="{height}" fill="#04132f"/>
+  {"".join(blocks)}
+  <g font-family="Arial, sans-serif" fill="#f5fbff">
+    <g text-anchor="end" transform="translate({width-32} 0)">
+      <text y="56" font-size="42" font-weight="700">{total} kontribusi</text>
+      <text y="91" font-size="25" fill="#73edff">{active} hari aktif</text>
+    </g>
+    <text x="32" y="{height-58}" font-size="27" font-weight="700">{weeks} minggu terakhir</text>
+    <text x="32" y="{height-24}" font-size="23" fill="#afd7ff">{period}</text>
   </g>
-  <path d="M717 39H736V58H717Z" fill="{pal["acc"]}"/>
 </svg>
 '''
 
 
-
 def main() -> None:
-    now = get_local_now()
-    today = now.date()
-    counts, live = fetch_contributions(CONFIG["username"], today - timedelta(days=364), today)
-    out_dir = ROOT / "assets"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for theme in ("light", "dark"):
-        (out_dir / f"topo-{theme}.svg").write_text(render_card(counts, live, now, theme), encoding="utf-8")
-    state = f"live ({sum(counts.values())} kontribusi 365 hari)" if live else "offline fallback"
-    print(f"Generated topo-light.svg and topo-dark.svg [{state}]")
+    today = get_local_now().date()
+    weeks = int(CONFIG["topo_weeks"])
+    start = today - timedelta(days=weeks * 7 - 1)
+    counts = {}
+    for year in range(start.year, today.year + 1):
+        counts.update(fetch_year(CONFIG["username"], year))
+    if any(start + timedelta(days=i) not in counts for i in range(weeks * 7)):
+        raise SystemExit("Data GitHub belum lengkap. Kalender terakhir tetap tersimpan.")
+    city = render_city(counts, today, weeks)
+    (ROOT / "assets" / "city.svg").write_text(city, encoding="utf-8")
 
 
 if __name__ == "__main__":

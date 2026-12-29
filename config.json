@@ -1,28 +1,6 @@
 {
   "username": "RayaMandara",
-  "repo": "RayaMandara/RayaMandara",
-  "display_name": "Raya Mandara",
-  "location": "Indonesia",
   "timezone": "Asia/Makassar",
-  "timezone_label": "WITA",
   "timezone_offset_hours": 8,
-  "topo_weeks": 14,
-  "theme": {
-    "light": {
-      "ink": "#0B2253",
-      "line": "#A6CCE4",
-      "muted": "#31567A",
-      "acc": "#006DA6",
-      "sticker": "#D2E7F5",
-      "bg": "#EBF7FF"
-    },
-    "dark": {
-      "ink": "#FFF2C6",
-      "line": "#485083",
-      "muted": "#C8CFF7",
-      "acc": "#FFAE70",
-      "sticker": "#252F5D",
-      "bg": "#10183E"
-    }
-  }
+  "topo_weeks": 24
 }

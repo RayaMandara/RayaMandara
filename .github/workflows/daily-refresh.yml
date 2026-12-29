@@ -20,18 +20,24 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Render contribution calendar
+      - name: Render contribution city
         run: |
           python scripts/generate_topo.py
 
-      - name: Commit updated SVGs if changed
+      - name: Update featured project activity
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet assets/topo-dark.svg assets/topo-light.svg; then
+          gh api 'users/RayaMandara/repos?type=owner&sort=pushed&per_page=100' | python scripts/latest_project.py
+
+      - name: Commit profile updates
+        run: |
+          if git diff --quiet assets/city.svg README.md; then
             echo "No changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/topo-dark.svg assets/topo-light.svg
-          git commit -m "chore: refresh profile graphics"
+          git add assets/city.svg README.md
+          git commit -m "chore: refresh contribution city and featured project activity"
           git push

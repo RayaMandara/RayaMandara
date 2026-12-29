@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="58" viewBox="0 0 600 58" role="img">
+  <title>Web developer dari Indonesia</title>
+  <style>
+    text { fill: #075ca5; font: bold 29px "Courier New", monospace; }
+    @media (prefers-color-scheme: dark) { text { fill: #66eaff; } }
+  </style>
+  <text x="300" y="39" text-anchor="middle" textLength="490" lengthAdjust="spacingAndGlyphs">Web developer dari Indonesia</text>
+</svg>

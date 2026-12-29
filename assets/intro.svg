@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="58" viewBox="0 0 600 58" role="img">
+  <title>Web developer dari Indonesia</title>
+  <style>
+    text { fill: #075ca5; font: bold 29px "Courier New", monospace; }
+    .cursor { fill: #075ca5; }
+    @media (prefers-color-scheme: dark) {
+      text, .cursor { fill: #66eaff; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #reveal { animation: type 2.2s steps(28) both; }
+      .cursor { animation: type 2.2s steps(28) both, blink .7s steps(2) 3; }
+    }
+    @keyframes type { from { transform: translateX(-490px) } to { transform: translateX(0) } }
+    @keyframes blink { 50% { opacity: 0 } }
+  </style>
+  <clipPath id="line"><rect id="reveal" width="490" height="58"/></clipPath>
+  <g transform="translate(52 0)">
+    <text x="0" y="39" textLength="490" lengthAdjust="spacingAndGlyphs" clip-path="url(#line)">Web developer dari Indonesia</text>
+    <g transform="translate(494 0)"><rect class="cursor" y="13" width="4" height="31"/></g>
+  </g>
+</svg>
