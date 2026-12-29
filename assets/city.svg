@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="437" viewBox="0 0 960 437" role="img">
-  <title>336 kontribusi dalam 53 hari aktif</title>
+  <title>337 kontribusi dalam 53 hari aktif</title>
   <desc>15 Jul 2026 sampai 29 Des 2026. Satu petak per hari, gedung lebih tinggi berarti lebih banyak kontribusi.</desc>
   <rect width="960" height="437" fill="#04132f"/>
     <g transform="translate(225 129)">
@@ -659,16 +659,16 @@
     <path d="M0 12l26 -7v97l-26 7Z" fill="#092f86"/>
     <path d="M-22 6l18 9 M4 15l18 -5 M-22 13l18 9 M4 22l18 -5 M-22 20l18 9 M4 29l18 -5 M-22 27l18 9 M4 36l18 -5 M-22 34l18 9 M4 43l18 -5 M-22 41l18 9 M4 50l18 -5 M-22 48l18 9 M4 57l18 -5 M-22 55l18 9 M4 64l18 -5 M-22 62l18 9 M4 71l18 -5 M-22 69l18 9 M4 78l18 -5 M-22 76l18 9 M4 85l18 -5 M-22 83l18 9 M4 92l18 -5 M-22 90l18 9 M4 99l18 -5" stroke="#6eeaff" stroke-width="2" stroke-dasharray="3 3" opacity=".78"/>
     <path d="M-26 0l26 -7 26 12 -26 7Z" fill="#98fcff"/>
-  </g>  <g transform="translate(735 337)">
-    <title>2026-12-29: 4 kontribusi</title>
-    <path d="M-26 0l26 12v60l-26 -12Z" fill="#1762cb"/>
-    <path d="M0 12l26 -7v60l-26 7Z" fill="#092f86"/>
-    <path d="M-22 6l18 9 M4 15l18 -5 M-22 13l18 9 M4 22l18 -5 M-22 20l18 9 M4 29l18 -5 M-22 27l18 9 M4 36l18 -5 M-22 34l18 9 M4 43l18 -5 M-22 41l18 9 M4 50l18 -5 M-22 48l18 9 M4 57l18 -5 M-22 55l18 9 M4 64l18 -5" stroke="#6eeaff" stroke-width="2" stroke-dasharray="3 3" opacity=".78"/>
+  </g>  <g transform="translate(735 331)">
+    <title>2026-12-29: 5 kontribusi</title>
+    <path d="M-26 0l26 12v66l-26 -12Z" fill="#1762cb"/>
+    <path d="M0 12l26 -7v66l-26 7Z" fill="#092f86"/>
+    <path d="M-22 6l18 9 M4 15l18 -5 M-22 13l18 9 M4 22l18 -5 M-22 20l18 9 M4 29l18 -5 M-22 27l18 9 M4 36l18 -5 M-22 34l18 9 M4 43l18 -5 M-22 41l18 9 M4 50l18 -5 M-22 48l18 9 M4 57l18 -5 M-22 55l18 9 M4 64l18 -5 M-22 62l18 9 M4 71l18 -5" stroke="#6eeaff" stroke-width="2" stroke-dasharray="3 3" opacity=".78"/>
     <path d="M-26 0l26 -7 26 12 -26 7Z" fill="#3edbff"/>
   </g>
   <g font-family="Arial, sans-serif" fill="#f5fbff">
     <g text-anchor="end" transform="translate(928 0)">
-      <text y="56" font-size="42" font-weight="700">336 kontribusi</text>
+      <text y="56" font-size="42" font-weight="700">337 kontribusi</text>
       <text y="91" font-size="25" fill="#73edff">53 hari aktif</text>
     </g>
     <text x="32" y="379" font-size="27" font-weight="700">24 minggu terakhir</text>
