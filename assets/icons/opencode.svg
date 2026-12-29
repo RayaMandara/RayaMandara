@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="58" viewBox="0 0 160 58">
+  <title>OpenCode</title>
+  <rect x="1" y="4" width="158" height="53" rx="17" fill="#8bbfee"/>
+  <rect x="1" y="1" width="158" height="52" rx="17" fill="#ecf8ff" stroke="#9bcdf6" stroke-width="2"/>
+  <g transform="translate(11 13) scale(1.17)" fill="#215fa3" fill-rule="evenodd"><path d="M16 6H8v12h8V6zm4 16H4V2h16v20z"></path></g>
+  <text x="47" y="32.5" font-family="Arial, sans-serif" font-weight="700" font-size="16" fill="#17477a">OpenCode</text>
+</svg>

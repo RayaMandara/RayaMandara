@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="58" viewBox="0 0 160 58">
+  <title>Antigravity CLI</title>
+  <rect x="1" y="4" width="158" height="53" rx="17" fill="#8bbfee"/>
+  <rect x="1" y="1" width="158" height="52" rx="17" fill="#ecf8ff" stroke="#9bcdf6" stroke-width="2"/>
+  <g transform="translate(11 13) scale(1.17)" fill="#215fa3" fill-rule="evenodd"><path d="M21.751 22.607c1.34 1.005 3.35.335 1.508-1.508C17.73 15.74 18.904 1 12.037 1 5.17 1 6.342 15.74.815 21.1c-2.01 2.009.167 2.511 1.507 1.506 5.192-3.517 4.857-9.714 9.715-9.714 4.857 0 4.522 6.197 9.714 9.715z"></path></g>
+  <text x="47" y="32.5" font-family="Arial, sans-serif" font-weight="700" font-size="14" fill="#17477a">Antigravity CLI</text>
+</svg>

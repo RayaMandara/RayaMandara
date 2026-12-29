@@ -68,15 +68,15 @@ def fetch_year(username: str, year: int) -> dict[date, int]:
 
 def tower(day: date, count: int, x: int, y: int) -> str:
     height = 0 if not count else 9 + round(22 * log2(count + 1))
-    roof = "#143767"
+    roof = "#afd9f6"
     faces = ""
     if count:
-        roof = "#98fcff" if count >= 10 else "#3edbff"
+        roof = "#ffe487" if count >= 10 else "#f7fcff"
         windows = " ".join(f"M-22 {row}l18 9 M4 {row+9}l18 -5" for row in range(6, height-2, 7))
         faces = f"""
-    <path d="M-26 0l26 12v{height}l-26 -12Z" fill="#1762cb"/>
-    <path d="M0 12l26 -7v{height}l-26 7Z" fill="#092f86"/>
-    <path d="{windows}" stroke="#6eeaff" stroke-width="2" stroke-dasharray="3 3" opacity=".78"/>"""
+    <path d="M-26 0l26 12v{height}l-26 -12Z" fill="#57a6ed"/>
+    <path d="M0 12l26 -7v{height}l-26 7Z" fill="#296cba"/>
+    <path d="{windows}" stroke="#f3fcff" stroke-width="2" stroke-dasharray="3 3" opacity=".85"/>"""
     return f"""  <g transform="translate({x} {y-height})">
     <title>{day}: {count} kontribusi</title>{faces}
     <path d="M-26 0l26 -7 26 12 -26 7Z" fill="{roof}"/>
@@ -93,7 +93,7 @@ def render_city(counts: dict[date, int], today: date, weeks: int) -> str:
     total = sum(counts[day] for day in days)
     active = sum(counts[day] > 0 for day in days)
     peak = max(counts[day] for day in days)
-    origin = 26 + round(22 * log2(peak + 1))
+    origin = 88 + round(22 * log2(peak + 1))
     width = 30 * (weeks + 8)
     height = origin + 8 * (weeks - 1) + 14 * 6 + 40
     blocks = []
@@ -106,15 +106,33 @@ def render_city(counts: dict[date, int], today: date, weeks: int) -> str:
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">
   <title>{total} kontribusi dalam {active} hari aktif</title>
   <desc>{period}. Satu petak per hari, gedung lebih tinggi berarti lebih banyak kontribusi.</desc>
-  <rect width="{width}" height="{height}" fill="#04132f"/>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#95d4ff"/>
+      <stop offset=".62" stop-color="#e6f6ff"/>
+      <stop offset="1" stop-color="#f6fbff"/>
+    </linearGradient>
+    <path id="cloud" d="M0 0a25 25 0 0 1 28 -25a42 42 0 0 1 80 -4a29 29 0 0 1 31 29Z"/>
+  </defs>
+  <rect width="{width}" height="{height}" rx="24" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".82">
+    <use href="#cloud" transform="translate(12 140) scale(.86)"/>
+    <use href="#cloud" transform="translate(758 223) scale(1.3)"/>
+    <use href="#cloud" transform="translate(491 132) scale(.56)"/>
+  </g>
+  <path d="M30 80Q87 31 151 58C210 84 217 23 191 32S215 106 313 47" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 10"/>
+  <g stroke="#3179bf" stroke-width="3" stroke-linejoin="round">
+    <path d="M315 41L388 18 341 70 337 50Z" fill="#fffdf3"/>
+    <path d="M337 50L388 18 347 55 341 70Z" fill="#b4dcff"/>
+  </g>
   {"".join(blocks)}
-  <g font-family="Arial, sans-serif" fill="#f5fbff">
+  <g font-family="Arial, sans-serif" fill="#123d72">
     <g text-anchor="end" transform="translate({width-32} 0)">
       <text y="56" font-size="42" font-weight="700">{total} kontribusi</text>
-      <text y="91" font-size="25" fill="#73edff">{active} hari aktif</text>
+      <text y="91" font-size="25">{active} hari aktif</text>
     </g>
     <text x="32" y="{height-58}" font-size="27" font-weight="700">{weeks} minggu terakhir</text>
-    <text x="32" y="{height-24}" font-size="23" fill="#afd7ff">{period}</text>
+    <text x="32" y="{height-24}" font-size="23" fill="#245b90">{period}</text>
   </g>
 </svg>
 '''

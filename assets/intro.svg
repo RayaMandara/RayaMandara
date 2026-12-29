@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="58" viewBox="0 0 600 58" role="img">
-  <title>Web developer dari Indonesia</title>
+  <title>Aku bikin web bareng agen AI</title>
   <style>
-    text { fill: #075ca5; font: bold 29px "Courier New", monospace; }
-    .cursor { fill: #075ca5; }
+    text { fill: #215fa3; font: bold 29px "Courier New", monospace; }
+    .cursor { fill: #215fa3; }
     @media (prefers-color-scheme: dark) {
-      text, .cursor { fill: #66eaff; }
+      text, .cursor { fill: #9dd7ff; }
     }
     @media (prefers-reduced-motion: no-preference) {
       #reveal { animation: type 2.2s steps(28) both; }
@@ -15,7 +15,7 @@
   </style>
   <clipPath id="line"><rect id="reveal" width="490" height="58"/></clipPath>
   <g transform="translate(52 0)">
-    <text x="0" y="39" textLength="490" lengthAdjust="spacingAndGlyphs" clip-path="url(#line)">Web developer dari Indonesia</text>
+    <text x="0" y="39" textLength="490" lengthAdjust="spacingAndGlyphs" clip-path="url(#line)">Aku bikin web bareng agen AI</text>
     <g transform="translate(494 0)"><rect class="cursor" y="13" width="4" height="31"/></g>
   </g>
 </svg>

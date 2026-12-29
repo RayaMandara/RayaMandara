@@ -1,28 +1,46 @@
-<img src="assets/raya.webp" width="100%" alt="Raya Mandara di atas kota pesisir, dengan kereta yang melintas di bawah cahaya bulan">
+<img src="assets/raya.webp" width="100%" alt="Raya Mandara, karakter berkacamata dengan headphone biru dan teman kecil berbentuk awan">
 
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/intro-static.svg">
-    <img src="assets/intro.svg" width="470" alt="Web developer dari Indonesia">
+    <img src="assets/intro.svg" width="470" alt="Aku bikin web bareng agen AI">
   </picture>
 </p>
 
 <p align="center">
-  Aku Raya, pelajar PPLG angkatan 2024. Aku suka ngulik cara orang berinteraksi dengan web, dari bunyi tiap tombol sampai cara menjelajahi album kelas.
+  Hai, aku Raya! Aku pelajar PPLG angkatan 2024 dari Indonesia. Aku biasanya mulai dari ide dan contoh tampilan, lalu mengarahkan agen AI untuk menulis kode. Setelah itu aku coba sendiri hasilnya.
 </p>
 
+## Cara aku kerja dengan agen AI
+
+Aku bikin **[YggdrasilMemory](https://github.com/RayaMandara/YggdrasilMemory)** supaya bisa ganti agen tanpa harus cerita ulang dari awal. Lewat MCP, delapan agen ini bisa membaca keputusan dan tugas terakhir yang tersimpan di komputerku.
+
 <p align="center">
-  <img src="assets/icons/typescript.svg" width="42" alt="TypeScript" title="TypeScript">
-  <img src="assets/icons/react.svg" width="42" alt="React" title="React">
-  <img src="assets/icons/nextdotjs.svg" width="42" alt="Next.js" title="Next.js">
-  <img src="assets/icons/tailwindcss.svg" width="42" alt="Tailwind CSS" title="Tailwind CSS">
-  <img src="assets/icons/php.svg" width="42" alt="PHP" title="PHP">
-  <img src="assets/icons/laravel.svg" width="42" alt="Laravel" title="Laravel">
-  <img src="assets/icons/mysql.svg" width="42" alt="MySQL" title="MySQL">
-  <img src="assets/icons/python.svg" width="42" alt="Python" title="Python">
-  <img src="assets/icons/git.svg" width="42" alt="Git" title="Git">
-  <img src="assets/icons/figma.svg" width="42" alt="Figma" title="Figma">
+  <a href="https://github.com/openai/codex"><img src="assets/icons/codex.svg" width="132" alt="Codex"></a>
+  <a href="https://github.com/anthropics/claude-code"><img src="assets/icons/claudecode.svg" width="132" alt="Claude Code"></a>
+  <a href="https://github.com/google-gemini/gemini-cli"><img src="assets/icons/gemini.svg" width="132" alt="Gemini CLI"></a>
+  <a href="https://github.com/anomalyco/opencode"><img src="assets/icons/opencode.svg" width="132" alt="OpenCode"></a>
+  <br>
+  <a href="https://antigravity.google"><img src="assets/icons/antigravity.svg" width="132" alt="Antigravity CLI"></a>
+  <a href="https://cursor.com"><img src="assets/icons/cursor.svg" width="132" alt="Cursor"></a>
+  <a href="https://github.com/cline/cline"><img src="assets/icons/cline.svg" width="132" alt="Cline"></a>
+  <a href="https://github.com/NousResearch/hermes-agent"><img src="assets/icons/hermesagent.svg" width="132" alt="Hermes Agent"></a>
 </p>
+
+<details>
+<summary>Contoh serah terima tugas antaragen</summary>
+
+Misalnya aku lagi memperbaiki tes mengetik di SamTypeShii. Sebelum pindah agen, aku minta agen pertama menyimpan catatan seperti ini.
+
+> **Tujuan** · Biar pengguna HP tetap bisa melihat kata yang sedang diketik saat keyboard layar terbuka.
+>
+> **Keputusan** · Pertahankan panduan jari di desktop. Di HP, utamakan teks latihan.
+>
+> **Tugas berikutnya** · Coba di layar kecil, ketik sampai baris ketiga, lalu cek apakah kata aktif masih terlihat.
+
+Agen berikutnya bisa langsung menguji tampilan HP. [Lihat panduan instalasi YggdrasilMemory](https://github.com/RayaMandara/YggdrasilMemory#install)
+
+</details>
 
 ## Proyek pilihan
 
@@ -39,11 +57,9 @@ Push terbaru · [Nexuz Unity](https://github.com/RayaMandara/Nexuz-Unity/commits
 
 **[Nexuz Unity](https://nexuz-unity.vercel.app/)** · Album digital kelas PPLG 2024. Pilih titik di orbit untuk membuka galeri, membaca cerita kelas, atau bermain tebak teman. [Kode sumber](https://github.com/RayaMandara/Nexuz-Unity)
 
-**[YggdrasilMemory](https://github.com/RayaMandara/YggdrasilMemory)** · Alat lokal untuk berbagi catatan proyek lewat MCP. Saat berganti agen coding, aku bisa melanjutkan dari keputusan dan tugas terakhir.
-
 ## Kota kontribusi
 
-Satu petak mewakili satu hari. Makin banyak kontribusi, makin tinggi gedungnya.
+Satu petak mewakili satu hari. Makin banyak kontribusi, makin tinggi gedungnya. Atap kuning menandai hari dengan 10 kontribusi atau lebih.
 
 <img src="assets/city.svg" width="100%" alt="Kota 3D dari riwayat kontribusi GitHub Raya selama 24 minggu terakhir">
 
@@ -53,4 +69,4 @@ Satu petak mewakili satu hari. Makin banyak kontribusi, makin tinggi gedungnya.
   <a href="https://instagram.com/rayamandara">Instagram</a>
 </p>
 
-<img src="assets/skyline.webp" width="100%" alt="Kereta malam melintasi teluk di bawah cahaya bulan">
+<img src="assets/skyline.webp" width="100%" alt="Raya melambaikan tangan dari atas awan sementara teman kecilnya mengejar pesawat kertas">
