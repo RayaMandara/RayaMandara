@@ -20,19 +20,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Render profile cover and contribution calendar
+      - name: Render contribution calendar
         run: |
-          python scripts/generate_hero.py
           python scripts/generate_topo.py
 
       - name: Commit updated SVGs if changed
         run: |
-          if git diff --quiet assets/hero-dark.svg assets/hero-light.svg assets/topo-dark.svg assets/topo-light.svg; then
+          if git diff --quiet assets/topo-dark.svg assets/topo-light.svg; then
             echo "No changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/hero-dark.svg assets/hero-light.svg assets/topo-dark.svg assets/topo-light.svg
+          git add assets/topo-dark.svg assets/topo-light.svg
           git commit -m "chore: refresh profile graphics"
           git push
