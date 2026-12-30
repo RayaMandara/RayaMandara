@@ -45,7 +45,7 @@ Agen berikutnya bisa langsung menguji tampilan HP. [Lihat panduan instalasi Yggd
 ## Proyek pilihan
 
 <!-- latest:start -->
-Push terbaru · [Nexuz Unity](https://github.com/RayaMandara/Nexuz-Unity/commits) · 29 Des 2026
+Push terbaru · [Nexuz Unity](https://github.com/RayaMandara/Nexuz-Unity/commits) · 30 Des 2026
 <!-- latest:end -->
 
 <p align="center">
