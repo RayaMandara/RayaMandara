@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="499" viewBox="0 0 960 499" role="img">
-  <title>339 kontribusi dalam 54 hari aktif</title>
+  <title>340 kontribusi dalam 55 hari aktif</title>
   <desc>17 Jul 2026 sampai 31 Des 2026. Satu petak per hari, gedung lebih tinggi berarti lebih banyak kontribusi.</desc>
   <defs>
     <linearGradient id="sky" x2="0" y2="1">
@@ -683,14 +683,17 @@
     <path d="M0 12l26 -7v31l-26 7Z" fill="#296cba"/>
     <path d="M-22 6l18 9 M4 15l18 -5 M-22 13l18 9 M4 22l18 -5 M-22 20l18 9 M4 29l18 -5 M-22 27l18 9 M4 36l18 -5" stroke="#f3fcff" stroke-width="2" stroke-dasharray="3 3" opacity=".85"/>
     <path d="M-26 0l26 -7 26 12 -26 7Z" fill="#f7fcff"/>
-  </g>  <g transform="translate(735 459)">
-    <title>2026-12-31: 0 kontribusi</title>
-    <path d="M-26 0l26 -7 26 12 -26 7Z" fill="#afd9f6"/>
+  </g>  <g transform="translate(735 428)">
+    <title>2026-12-31: 1 kontribusi</title>
+    <path d="M-26 0l26 12v31l-26 -12Z" fill="#57a6ed"/>
+    <path d="M0 12l26 -7v31l-26 7Z" fill="#296cba"/>
+    <path d="M-22 6l18 9 M4 15l18 -5 M-22 13l18 9 M4 22l18 -5 M-22 20l18 9 M4 29l18 -5 M-22 27l18 9 M4 36l18 -5" stroke="#f3fcff" stroke-width="2" stroke-dasharray="3 3" opacity=".85"/>
+    <path d="M-26 0l26 -7 26 12 -26 7Z" fill="#f7fcff"/>
   </g>
   <g font-family="Arial, sans-serif" fill="#123d72">
     <g text-anchor="end" transform="translate(928 0)">
-      <text y="56" font-size="42" font-weight="700">339 kontribusi</text>
-      <text y="91" font-size="25">54 hari aktif</text>
+      <text y="56" font-size="42" font-weight="700">340 kontribusi</text>
+      <text y="91" font-size="25">55 hari aktif</text>
     </g>
     <text x="32" y="441" font-size="27" font-weight="700">24 minggu terakhir</text>
     <text x="32" y="475" font-size="23" fill="#245b90">17 Jul 2026 sampai 31 Des 2026</text>
